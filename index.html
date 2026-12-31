@@ -1,9 +1,160 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siva's Digital Creative Studio</title>
+<link rel="icon" href="spm.ico">
+<style>
+  :root {
+    --primary: #26483c;
+    --accent: #3582be;
+    --bg: #f4f7f5;
+    --sage: #5d8d7f;
+    --chartreuse: #d2da7e;
+    --magenta: #fa72dc;
+    --surface: #ffffff;
+    --text: #1b2c25;
+    --muted: #4e635a;
+    --border: rgba(38, 72, 60, 0.14);
+    --radius: 18px;
+    --shadow: 0 18px 44px rgba(38, 72, 60, 0.12);
+    --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", "Hind Siliguri", sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: var(--font-sans); background: radial-gradient(circle at 12% 8%, rgba(53, 130, 190, 0.12), transparent 36%), radial-gradient(circle at 88% 14%, rgba(250, 114, 220, 0.09), transparent 34%), radial-gradient(circle at 50% 92%, rgba(210, 218, 126, 0.16), transparent 42%), var(--bg); color: var(--text); line-height: 1.65; }
+  img { max-width: 100%; display: block; }
+  .container { width: min(100% - 40px, 1140px); margin: 0 auto; }
+  .site-header { position: sticky; top: 0; z-index: 100; background: linear-gradient(180deg, rgba(255,255,255,0.94), rgba(244,247,245,0.88)); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); box-shadow: 0 6px 24px rgba(38,72,60,0.06); }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 78px; }
+  .brand { display: inline-flex; flex-direction: column; text-decoration: none; color: var(--primary); line-height: 1.15; }
+  .brand-kicker { font-size: 0.65rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+  .brand-name { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; color: var(--primary); }
+  .main-nav { display: flex; align-items: center; gap: 28px; }
+  .nav-link { text-decoration: none; color: var(--text); font-size: 0.95rem; font-weight: 600; }
+  .nav-link:hover { color: var(--accent); }
+  .btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 24px; border-radius: 999px; font-size: 0.95rem; font-weight: 700; text-decoration: none; border: 2px solid transparent; cursor: pointer; }
+  .btn-primary { background: linear-gradient(135deg, var(--primary) 0%, var(--sage) 68%, var(--accent) 100%); color: #fff; box-shadow: 0 10px 24px rgba(38,72,60,0.24), inset 0 1px 0 rgba(255,255,255,0.35); }
+  .btn-outline { background: rgba(255,255,255,0.78); color: var(--primary); border-color: rgba(38,72,60,0.35); }
+  .btn-outline:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .menu-toggle { display: none; background: rgba(255,255,255,0.8); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; font-size: 1.2rem; color: var(--primary); cursor: pointer; }
+  .hero { padding: 82px 0 72px; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
+  .hero-kicker { display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 999px; background: linear-gradient(135deg, rgba(53,130,190,0.14), rgba(210,218,126,0.28)); border: 1px solid rgba(53,130,190,0.28); color: var(--primary); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 18px; }
+  .hero h1 { margin: 0 0 18px; font-size: clamp(2.2rem,5vw,3.6rem); line-height: 1.1; letter-spacing: -0.03em; background: linear-gradient(135deg, var(--primary) 20%, var(--accent) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { margin: 0 0 28px; font-size: 1.12rem; color: var(--muted); max-width: 560px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+  .media-frame { position: relative; width: 100%; aspect-ratio: 4/3; border-radius: var(--radius); background: linear-gradient(160deg, #ffffff 0%, #eef4f1 100%); border: 1px solid rgba(38,72,60,0.18); box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,0.9); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .media-frame img { width: 100%; height: 100%; object-fit: contain; object-position: center center; }
+  section { padding: 74px 0; }
+  .section-alt { background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(247,250,248,0.96)); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .section-head { text-align: center; max-width: 660px; margin: 0 auto 48px; }
+  .section-head h2 { margin: 0 0 12px; font-size: clamp(1.75rem,3.4vw,2.5rem); letter-spacing: -0.025em; color: var(--primary); }
+  .section-head p { margin: 0; color: var(--muted); font-size: 1.05rem; }
+  .cards-3, .gallery-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+  .card { background: linear-gradient(180deg, #ffffff 0%, #f8fbf9 100%); border: 1px solid var(--border); border-top: 3px solid var(--sage); border-radius: var(--radius); padding: 30px 26px; box-shadow: 0 10px 28px rgba(38,72,60,0.07); }
+  .card:nth-child(2) { border-top-color: var(--accent); }
+  .card:nth-child(3) { border-top-color: var(--magenta); }
+  .card h3 { margin: 0 0 10px; font-size: 1.25rem; color: var(--primary); }
+  .card p { margin: 0; color: var(--muted); font-size: 0.98rem; }
+  .about-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 48px; align-items: center; }
+  .about-copy h2 { margin: 0 0 16px; font-size: clamp(1.75rem,3.2vw,2.35rem); color: var(--primary); }
+  .about-copy p { margin: 0 0 16px; color: var(--muted); font-size: 1.02rem; }
+  .gallery-item { background: linear-gradient(180deg, #ffffff 0%, #f7faf8 100%); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: 0 10px 26px rgba(38,72,60,0.08); }
+  .gallery-item .media-frame { border: none; border-radius: 0; box-shadow: none; }
+  .gallery-caption { padding: 18px 20px; border-top: 1px solid var(--border); }
+  .gallery-caption h3 { margin: 0 0 6px; font-size: 1.08rem; color: var(--primary); }
+  .gallery-caption p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+  .contact-box { position: relative; max-width: 720px; margin: 0 auto; background: linear-gradient(145deg, #ffffff 0%, #eef4f1 100%); border: 1px solid rgba(38,72,60,0.2); border-radius: 24px; padding: 46px 36px; text-align: center; box-shadow: var(--shadow); overflow: hidden; }
+  .contact-box::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--primary), var(--sage), var(--accent), var(--chartreuse), var(--magenta)); }
+  .contact-box h2 { margin: 0 0 12px; font-size: clamp(1.75rem,3vw,2.25rem); color: var(--primary); }
+  .contact-box p { margin: 0 0 24px; color: var(--muted); }
+  .contact-email-display { display: inline-block; padding: 10px 20px; border-radius: 12px; background: rgba(255,255,255,0.85); border: 1px dashed rgba(38,72,60,0.35); color: var(--primary); font-weight: 700; margin-bottom: 22px; word-break: break-all; }
+  .contact-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .copy-feedback { margin-top: 14px; min-height: 22px; font-size: 0.92rem; font-weight: 700; color: var(--primary); }
+  .site-footer { background: linear-gradient(135deg, #172d25 0%, var(--primary) 55%, #1e4666 100%); color: #e2ebe7; padding: 40px 0; text-align: center; border-top: 3px solid var(--chartreuse); }
+  .site-footer .brand-name { color: #fff; font-size: 1.15rem; }
+  .site-footer p { margin: 8px 0 0; font-size: 0.9rem; color: rgba(210,218,126,0.92); letter-spacing: 0.06em; }
+  @media (max-width: 900px) { .hero-grid, .about-grid, .cards-3, .gallery-grid { grid-template-columns: 1fr; } .hero { padding: 54px 0; } }
+  @media (max-width: 720px) { .menu-toggle { display: inline-flex; } .main-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--border); flex-direction: column; align-items: stretch; padding: 16px 20px 22px; gap: 14px; box-shadow: var(--shadow); } .main-nav.open { display: flex; } .contact-box { padding: 32px 20px; } }
+</style>
 </head>
-<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; padding: 2rem; text-align: center;">
-  <p>If you are not redirected automatically, <a href="https://example.com">click here to continue</a>.</p>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#top" class="brand">
+      <span class="brand-kicker">CREATIVE ASSETS · MARKETING TOOLS · WEB APPS</span>
+      <span class="brand-name">Siva's Digital Creative Studio</span>
+    </a>
+    <button class="menu-toggle" type="button" id="menuToggle" aria-label="Toggle menu">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="#services" class="nav-link">Services</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#showcase" class="nav-link">Showcase</a>
+      <a href="#contact" class="btn btn-primary">Get in Touch</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <section class="hero"><div class="container hero-grid">
+    <div>
+      <span class="hero-kicker">CREATIVE ASSETS · MARKETING TOOLS · WEB APPS</span>
+      <h1>Siva's Digital Creative Studio</h1>
+      <p>High-impact ad images, marketing creatives, browser apps, and custom digital products crafted to help modern brands stand out and work smarter.</p>
+      <div class="hero-actions">
+        <a href="#showcase" class="btn btn-primary">Explore Work</a>
+        <a href="#contact" class="btn btn-outline">Start a Project</a>
+      </div>
+    </div>
+    <div class="media-frame"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIiB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCI+CiAgICAgICAgPGRlZnM+CiAgICAgICAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImhnQmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzFiMzUyYyIvPgogICAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjUwJSIgc3RvcC1jb2xvcj0iIzI2NDgzYyIvPgogICAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMxZTRkNzMiLz4KICAgICAgICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICAgICAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImhnQWNjZW50IiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgICAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNkMmRhN2UiLz4KICAgICAgICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZmE3MmRjIi8+CiAgICAgICAgICA8L2xpbmVhckdyYWRpZW50PgogICAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJoZ0JsdWUiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzM1ODJiZSIvPgogICAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM1ZDhkN2YiLz4KICAgICAgICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICAgICAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImhnR2xvc3MiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIwLjIyIi8+CiAgICAgICAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICAgICAgICA8L2xpbmVhckdyYWRpZW50PgogICAgICAgIDwvZGVmcz4KICAgICAgICA8cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgcng9IjI0IiBmaWxsPSJ1cmwoI2hnQmcpIi8+CiAgICAgICAgPGNpcmNsZSBjeD0iNjcwIiBjeT0iMTEwIiByPSIxNjAiIGZpbGw9IiNmYTcyZGMiIG9wYWNpdHk9IjAuMjIiLz4KICAgICAgICA8Y2lyY2xlIGN4PSIxMzAiIGN5PSI1MTAiIHI9IjE4MCIgZmlsbD0iI2QyZGE3ZSIgb3BhY2l0eT0iMC4yMCIvPgogICAgICAgIDxjaXJjbGUgY3g9IjQyMCIgY3k9IjkwIiByPSI5MCIgZmlsbD0iIzM1ODJiZSIgb3BhY2l0eT0iMC4yNSIvPgogICAgICAgIDwhLS0gTWFpbiBnbG9zc3kgc3R1ZGlvIHdpbmRvdyAtLT4KICAgICAgICA8cmVjdCB4PSI3NiIgeT0iODgiIHdpZHRoPSI0NDAiIGhlaWdodD0iMzAwIiByeD0iMjAiIGZpbGw9IiMxMzI2MWYiIHN0cm9rZT0iIzVkOGQ3ZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICAgICAgPHJlY3QgeD0iNzYiIHk9Ijg4IiB3aWR0aD0iNDQwIiBoZWlnaHQ9IjQ0IiByeD0iMjAiIGZpbGw9InVybCgjaGdHbG9zcykiLz4KICAgICAgICA8Y2lyY2xlIGN4PSIxMDgiIGN5PSIxMTAiIHI9IjYiIGZpbGw9IiNmYTcyZGMiLz4KICAgICAgICA8Y2lyY2xlIGN4PSIxMjgiIGN5PSIxMTAiIHI9IjYiIGZpbGw9IiNkMmRhN2UiLz4KICAgICAgICA8Y2lyY2xlIGN4PSIxNDgiIGN5PSIxMTAiIHI9IjYiIGZpbGw9IiMzNTgyYmUiLz4KICAgICAgICA8cmVjdCB4PSIxMDgiIHk9IjE1MiIgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxNiIgcng9IjgiIGZpbGw9InVybCgjaGdBY2NlbnQpIi8+CiAgICAgICAgPHJlY3QgeD0iMTA4IiB5PSIxODIiIHdpZHRoPSIzNTAiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjZDZlNGRlIiBvcGFjaXR5PSIwLjUiLz4KICAgICAgICA8cmVjdCB4PSIxMDgiIHk9IjIwMiIgd2lkdGg9IjI3MCIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiNkNmU0ZGUiIG9wYWNpdHk9IjAuMzIiLz4KICAgICAgICA8IS0tIElubmVyIG1pbmkgY2FyZHMgLS0+CiAgICAgICAgPHJlY3QgeD0iMTA4IiB5PSIyMzYiIHdpZHRoPSIxODAiIGhlaWdodD0iMTIyIiByeD0iMTQiIGZpbGw9IiMyNjQ4M2MiIHN0cm9rZT0iI2QyZGE3ZSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICAgICAgICA8cmVjdCB4PSIxMjgiIHk9IjI1OCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTAiIGZpbGw9InVybCgjaGdCbHVlKSIvPgogICAgICAgIDxyZWN0IHg9IjE4OCIgeT0iMjY2IiB3aWR0aD0iNzYiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIwLjgiLz4KICAgICAgICA8cmVjdCB4PSIxODgiIHk9IjI4NiIgd2lkdGg9IjU2IiBoZWlnaHQ9IjgiIHJ4PSI0IiBmaWxsPSIjZDJkYTdlIiBvcGFjaXR5PSIwLjg1Ii8+CiAgICAgICAgPHJlY3QgeD0iMTI4IiB5PSIzMjQiIHdpZHRoPSIxMzYiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjNWQ4ZDdmIi8+CiAgICAgICAgPHJlY3QgeD0iMzA4IiB5PSIyMzYiIHdpZHRoPSIxODAiIGhlaWdodD0iMTIyIiByeD0iMTQiIGZpbGw9IiMyNjQ4M2MiIHN0cm9rZT0iI2ZhNzJkYyIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICAgICAgICA8cGF0aCBkPSJNMzMyIDMzMiBMMzY0IDI5NCBMMzk0IDMxNiBMNDMyIDI2NiBMNDY2IDMzMiBaIiBmaWxsPSJ1cmwoI2hnQWNjZW50KSIgb3BhY2l0eT0iMC44NSIvPgogICAgICAgIDxjaXJjbGUgY3g9IjM1MiIgY3k9IjI3MiIgcj0iMTAiIGZpbGw9IiNkMmRhN2UiLz4KICAgICAgICA8IS0tIEZsb2F0aW5nIGJyYW5kIGJhZGdlIGNhcmQgLS0+CiAgICAgICAgPHJlY3QgeD0iNDMwIiB5PSIyNjIiIHdpZHRoPSIyOTYiIGhlaWdodD0iMjUwIiByeD0iMjIiIGZpbGw9IiMxMDIyMWMiIHN0cm9rZT0iI2QyZGE3ZSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICAgICAgICA8cmVjdCB4PSI0MzAiIHk9IjI2MiIgd2lkdGg9IjI5NiIgaGVpZ2h0PSIxMjAiIHJ4PSIyMiIgZmlsbD0idXJsKCNoZ0dsb3NzKSIvPgogICAgICAgIDxyZWN0IHg9IjQ2MiIgeT0iMjk0IiB3aWR0aD0iNTYiIGhlaWdodD0iOCIgcng9IjQiIGZpbGw9IiNmYTcyZGMiLz4KICAgICAgICA8dGV4dCB4PSI0NjIiIHk9IjM0NiIgZmlsbD0iI2ZmZmZmZiIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzgiIGZvbnQtd2VpZ2h0PSI4MDAiIGxldHRlci1zcGFjaW5nPSIxIj5TSVZBJ1M8L3RleHQ+CiAgICAgICAgPHRleHQgeD0iNDYyIiB5PSIzODIiIGZpbGw9IiNkMmRhN2UiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iODAwIiBsZXR0ZXItc3BhY2luZz0iMi41Ij5DUkVBVElWRSBTVFVESU88L3RleHQ+CiAgICAgICAgPHJlY3QgeD0iNDYyIiB5PSI0MTAiIHdpZHRoPSIyMjAiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjNWQ4ZDdmIi8+CiAgICAgICAgPHJlY3QgeD0iNDYyIiB5PSI0MzIiIHdpZHRoPSIxNjAiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjMzU4MmJlIi8+CiAgICAgICAgPHJlY3QgeD0iNDYyIiB5PSI0NjIiIHdpZHRoPSIxMzYiIGhlaWdodD0iMjYiIHJ4PSIxMyIgZmlsbD0idXJsKCNoZ0FjY2VudCkiLz4KICAgICAgPC9zdmc+" alt="Studio visual" style="width:100%;height:100%;object-fit:contain;object-position:center center;"></div>
+  </div></section>
+  <section id="services" class="section-alt"><div class="container">
+    <div class="section-head"><h2>What We Create</h2><p>Purpose-built creative assets and lightweight browser tools designed for practical business growth.</p></div>
+    <div class="cards-3">
+      <article class="card"><h3>Ad Images &amp; Creatives</h3><p>Scroll-stopping promotional visuals, social media ad sets, and campaign-ready graphics tailored to your audience.</p></article>
+      <article class="card"><h3>Browser Apps &amp; Web Tools</h3><p>Fast, single-file browser utilities and interactive web apps that simplify marketing workflows with zero complex setup.</p></article>
+      <article class="card"><h3>Digital Products</h3><p>Custom templates, HTML sales letters, lead tools, and ready-to-deploy digital assets built for real-world use.</p></article>
+    </div>
+  </div></section>
+  <section id="about"><div class="container about-grid">
+    <div class="media-frame"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIiB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCI+CiAgICAgICAgPGRlZnM+CiAgICAgICAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImFiQmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2VhZjFlZCIvPgogICAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNmN2ZhZjgiLz4KICAgICAgICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICAgICAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImFiQmFyIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMCI+CiAgICAgICAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMyNjQ4M2MiLz4KICAgICAgICAgICAgPHN0b3Agb2Zmc2V0PSIzNSUiIHN0b3AtY29sb3I9IiM1ZDhkN2YiLz4KICAgICAgICAgICAgPHN0b3Agb2Zmc2V0PSI2NSUiIHN0b3AtY29sb3I9IiMzNTgyYmUiLz4KICAgICAgICAgICAgPHN0b3Agb2Zmc2V0PSI4NSUiIHN0b3AtY29sb3I9IiNkMmRhN2UiLz4KICAgICAgICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZmE3MmRjIi8+CiAgICAgICAgICA8L2xpbmVhckdyYWRpZW50PgogICAgICAgIDwvZGVmcz4KICAgICAgICA8cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgcng9IjI0IiBmaWxsPSJ1cmwoI2FiQmcpIi8+CiAgICAgICAgPHJlY3QgeD0iNjQiIHk9Ijc0IiB3aWR0aD0iNjcyIiBoZWlnaHQ9IjQ1MiIgcng9IjI0IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiM1ZDhkN2YiIHN0cm9rZS1vcGFjaXR5PSIwLjM1IiBzdHJva2Utd2lkdGg9IjIiLz4KICAgICAgICA8cmVjdCB4PSI2NCIgeT0iNzQiIHdpZHRoPSI2NzIiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSJ1cmwoI2FiQmFyKSIvPgogICAgICAgIDwhLS0gU3RlcCAwMSAtLT4KICAgICAgICA8cmVjdCB4PSIxMDgiIHk9IjEzOCIgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxOTYiIHJ4PSIxOCIgZmlsbD0iIzI2NDgzYyIvPgogICAgICAgIDx0ZXh0IHg9IjE5OCIgeT0iMjE4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZDJkYTdlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI0OCIgZm9udC13ZWlnaHQ9IjgwMCI+MDE8L3RleHQ+CiAgICAgICAgPHRleHQgeD0iMTk4IiB5PSIyNjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmZmZmYiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNzAwIj5DT05DRVBUPC90ZXh0PgogICAgICAgIDx0ZXh0IHg9IjE5OCIgeT0iMjg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjYzdkOGQxIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyI+JmFtcDsgU3RyYXRlZ3k8L3RleHQ+CiAgICAgICAgPCEtLSBTdGVwIDAyIC0tPgogICAgICAgIDxyZWN0IHg9IjMxMCIgeT0iMTM4IiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE5NiIgcng9IjE4IiBmaWxsPSIjMzU4MmJlIi8+CiAgICAgICAgPHRleHQgeD0iNDAwIiB5PSIyMTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmZmZmYiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjQ4IiBmb250LXdlaWdodD0iODAwIj4wMjwvdGV4dD4KICAgICAgICA8dGV4dCB4PSI0MDAiIHk9IjI2NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZmZmZiIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI3MDAiPkNSQUZUPC90ZXh0PgogICAgICAgIDx0ZXh0IHg9IjQwMCIgeT0iMjg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZGNlYmY2IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyI+RGVzaWduICZhbXA7IENvZGU8L3RleHQ+CiAgICAgICAgPCEtLSBTdGVwIDAzIC0tPgogICAgICAgIDxyZWN0IHg9IjUxMiIgeT0iMTM4IiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE5NiIgcng9IjE4IiBmaWxsPSIjNWQ4ZDdmIi8+CiAgICAgICAgPHRleHQgeD0iNjAyIiB5PSIyMTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNkMmRhN2UiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjQ4IiBmb250LXdlaWdodD0iODAwIj4wMzwvdGV4dD4KICAgICAgICA8dGV4dCB4PSI2MDIiIHk9IjI2NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZmZmZiIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI3MDAiPkRFTElWRVI8L3RleHQ+CiAgICAgICAgPHRleHQgeD0iNjAyIiB5PSIyODgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNlNmYwZWMiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIj5SZWFkeSB0byBMYXVuY2g8L3RleHQ+CiAgICAgICAgPCEtLSBQcm9ncmVzcyBiYXIgJiBsYWJlbCAtLT4KICAgICAgICA8cmVjdCB4PSIxMDgiIHk9IjM3OCIgd2lkdGg9IjU4NCIgaGVpZ2h0PSIxOCIgcng9IjkiIGZpbGw9IiNlNGVkZTgiLz4KICAgICAgICA8cmVjdCB4PSIxMDgiIHk9IjM3OCIgd2lkdGg9IjQ2MCIgaGVpZ2h0PSIxOCIgcng9IjkiIGZpbGw9InVybCgjYWJCYXIpIi8+CiAgICAgICAgPHRleHQgeD0iNDAwIiB5PSI0NTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMyNjQ4M2MiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iODAwIiBsZXR0ZXItc3BhY2luZz0iMS41Ij5DUkVBVElWRSBBU1NFVFMgwrcgTUFSS0VUSU5HIFRPT0xTIMK3IFdFQiBBUFBTPC90ZXh0PgogICAgICA8L3N2Zz4=" alt="Studio visual" style="width:100%;height:100%;object-fit:contain;object-position:center center;"></div>
+    <div class="about-copy"><h2>Built for Clarity, Speed &amp; Real Results</h2><p>Siva's Digital Creative Studio focuses on practical digital craftsmanship—combining clean visual design with lightweight browser-based tools.</p><p>Whether you need a fresh set of marketing creatives, a custom web app, or a ready-to-launch digital asset, every deliverable is built to be simple to use and easy to customize.</p></div>
+  </div></section>
+  <section id="showcase" class="section-alt"><div class="container">
+    <div class="section-head"><h2>Featured Showcase</h2><p>Replace these studio visuals with your own ad creatives, web app screenshots, or digital product previews.</p></div>
+    <div class="gallery-grid">
+      <article class="gallery-item"><div class="media-frame"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgNDUwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQ1MCI+CiAgICAgICAgPGRlZnM+CiAgICAgICAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImcxQmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzI2NDgzYyIvPgogICAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMxNzMwMjgiLz4KICAgICAgICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICAgICAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImcxUG9wIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgICAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNkMmRhN2UiLz4KICAgICAgICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZmE3MmRjIi8+CiAgICAgICAgICA8L2xpbmVhckdyYWRpZW50PgogICAgICAgIDwvZGVmcz4KICAgICAgICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQ1MCIgZmlsbD0idXJsKCNnMUJnKSIvPgogICAgICAgIDxjaXJjbGUgY3g9IjUxMCIgY3k9IjkwIiByPSIxMDAiIGZpbGw9IiNmYTcyZGMiIG9wYWNpdHk9IjAuMjIiLz4KICAgICAgICA8Y2lyY2xlIGN4PSI5MCIgY3k9IjM5MCIgcj0iMTEwIiBmaWxsPSIjZDJkYTdlIiBvcGFjaXR5PSIwLjE4Ii8+CiAgICAgICAgPHJlY3QgeD0iNTQiIHk9IjQ2IiB3aWR0aD0iNDkyIiBoZWlnaHQ9IjM1OCIgcng9IjIwIiBmaWxsPSIjMTgzMjI5IiBzdHJva2U9IiNkMmRhN2UiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgICAgIDxyZWN0IHg9Ijg2IiB5PSI4MiIgd2lkdGg9IjE5MCIgaGVpZ2h0PSIxNTAiIHJ4PSIxNCIgZmlsbD0iIzI2NDgzYyIgc3Ryb2tlPSIjNWQ4ZDdmIiBzdHJva2Utd2lkdGg9IjIiLz4KICAgICAgICA8Y2lyY2xlIGN4PSIxNDYiIGN5PSIxMzgiIHI9IjI0IiBmaWxsPSJ1cmwoI2cxUG9wKSIvPgogICAgICAgIDxyZWN0IHg9IjEwOCIgeT0iMTgyIiB3aWR0aD0iMTQ0IiBoZWlnaHQ9IjEyIiByeD0iNiIgZmlsbD0iI2QyZGE3ZSIvPgogICAgICAgIDxyZWN0IHg9IjEwOCIgeT0iMjA0IiB3aWR0aD0iMTA0IiBoZWlnaHQ9IjgiIHJ4PSI0IiBmaWxsPSIjYzdkOGQxIiBvcGFjaXR5PSIwLjYiLz4KICAgICAgICA8cmVjdCB4PSIyOTYiIHk9IjgyIiB3aWR0aD0iMjE4IiBoZWlnaHQ9IjE1MCIgcng9IjE0IiBmaWxsPSIjMzU4MmJlIiBvcGFjaXR5PSIwLjkiLz4KICAgICAgICA8dGV4dCB4PSI0MDUiIHk9IjE1MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZmZmZiIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI4MDAiPkFEIFNFVDwvdGV4dD4KICAgICAgICA8dGV4dCB4PSI0MDUiIHk9IjE4MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2QyZGE3ZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSI3MDAiPlNPQ0lBTCDCtyBESVNQTEFZPC90ZXh0PgogICAgICAgIDx0ZXh0IHg9IjMwMCIgeT0iMzAyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmZmZmIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMCIgZm9udC13ZWlnaHQ9IjgwMCIgbGV0dGVyLXNwYWNpbmc9IjEiPkFEIENSRUFUSVZFUzwvdGV4dD4KICAgICAgICA8dGV4dCB4PSIzMDAiIHk9IjMzOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2QyZGE3ZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI3MDAiPkNhbXBhaWduIFZpc3VhbHMgJmFtcDsgQmFubmVyczwvdGV4dD4KICAgICAgPC9zdmc+" alt="Studio visual" style="width:100%;height:100%;object-fit:contain;object-position:center center;"></div><div class="gallery-caption"><h3>Campaign Ad Set</h3><p>Multi-format marketing visuals ready for social and display ads.</p></div></article>
+      <article class="gallery-item"><div class="media-frame"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgNDUwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQ1MCI+CiAgICAgICAgPGRlZnM+CiAgICAgICAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImcyQmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzM1ODJiZSIvPgogICAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMxYjNmNWUiLz4KICAgICAgICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICAgICAgPC9kZWZzPgogICAgICAgIDxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iNDUwIiBmaWxsPSJ1cmwoI2cyQmcpIi8+CiAgICAgICAgPGNpcmNsZSBjeD0iNTIwIiBjeT0iMzYwIiByPSIxMjAiIGZpbGw9IiNkMmRhN2UiIG9wYWNpdHk9IjAuMjAiLz4KICAgICAgICA8cmVjdCB4PSI1NCIgeT0iNDYiIHdpZHRoPSI0OTIiIGhlaWdodD0iMzU4IiByeD0iMjAiIGZpbGw9IiMxNDJkNDQiIHN0cm9rZT0iI2QyZGE3ZSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICAgICAgPHJlY3QgeD0iNTQiIHk9IjQ2IiB3aWR0aD0iNDkyIiBoZWlnaHQ9IjQwIiByeD0iMjAiIGZpbGw9IiMxZjQ2NjgiLz4KICAgICAgICA8Y2lyY2xlIGN4PSI4NCIgY3k9IjY2IiByPSI2IiBmaWxsPSIjZmE3MmRjIi8+CiAgICAgICAgPGNpcmNsZSBjeD0iMTA0IiBjeT0iNjYiIHI9IjYiIGZpbGw9IiNkMmRhN2UiLz4KICAgICAgICA8Y2lyY2xlIGN4PSIxMjQiIGN5PSI2NiIgcj0iNiIgZmlsbD0iIzVkOGQ3ZiIvPgogICAgICAgIDxyZWN0IHg9IjkyIiB5PSIxMTQiIHdpZHRoPSIxNTAiIGhlaWdodD0iMTEwIiByeD0iMTIiIGZpbGw9IiMyNjQ4M2MiIHN0cm9rZT0iIzVkOGQ3ZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICAgICAgPHJlY3QgeD0iMTEyIiB5PSIxNDAiIHdpZHRoPSIxMTAiIGhlaWdodD0iMTIiIHJ4PSI2IiBmaWxsPSIjZDJkYTdlIi8+CiAgICAgICAgPHJlY3QgeD0iMTEyIiB5PSIxNjQiIHdpZHRoPSI4MCIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuNyIvPgogICAgICAgIDxyZWN0IHg9IjExMiIgeT0iMTg2IiB3aWR0aD0iOTQiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjZmE3MmRjIi8+CiAgICAgICAgPHJlY3QgeD0iMjYyIiB5PSIxMTQiIHdpZHRoPSIyNDYiIGhlaWdodD0iMTEwIiByeD0iMTIiIGZpbGw9IiMxZDQ0NjYiIHN0cm9rZT0iIzM1ODJiZSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICAgICAgPHJlY3QgeD0iMjg0IiB5PSIxNDIiIHdpZHRoPSIxNjAiIGhlaWdodD0iMTIiIHJ4PSI2IiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIwLjg1Ii8+CiAgICAgICAgPHJlY3QgeD0iMjg0IiB5PSIxNjYiIHdpZHRoPSIyMDAiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjZDJkYTdlIiBvcGFjaXR5PSIwLjgiLz4KICAgICAgICA8cmVjdCB4PSIyODQiIHk9IjE4OCIgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiM1ZDhkN2YiLz4KICAgICAgICA8dGV4dCB4PSIzMDAiIHk9IjMwMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZmZmZiIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzAiIGZvbnQtd2VpZ2h0PSI4MDAiIGxldHRlci1zcGFjaW5nPSIxIj5CUk9XU0VSIEFQUFM8L3RleHQ+CiAgICAgICAgPHRleHQgeD0iMzAwIiB5PSIzMzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNkMmRhN2UiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNzAwIj5JbnRlcmFjdGl2ZSBTaW5nbGUtRmlsZSBUb29sczwvdGV4dD4KICAgICAgPC9zdmc+" alt="Studio visual" style="width:100%;height:100%;object-fit:contain;object-position:center center;"></div><div class="gallery-caption"><h3>Marketing Web Tool</h3><p>Lightweight browser utility built for speed and zero installation.</p></div></article>
+      <article class="gallery-item"><div class="media-frame"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgNDUwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQ1MCI+CiAgICAgICAgPGRlZnM+CiAgICAgICAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImczQmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzVkOGQ3ZiIvPgogICAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMyNjQ4M2MiLz4KICAgICAgICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICAgICAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImczU3RyaXBlIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMCI+CiAgICAgICAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNkMmRhN2UiLz4KICAgICAgICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZmE3MmRjIi8+CiAgICAgICAgICA8L2xpbmVhckdyYWRpZW50PgogICAgICAgIDwvZGVmcz4KICAgICAgICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQ1MCIgZmlsbD0idXJsKCNnM0JnKSIvPgogICAgICAgIDxyZWN0IHg9IjU0IiB5PSI0NiIgd2lkdGg9IjQ5MiIgaGVpZ2h0PSIzNTgiIHJ4PSIyMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZmE3MmRjIiBzdHJva2Utd2lkdGg9IjIuNSIvPgogICAgICAgIDxyZWN0IHg9IjU0IiB5PSI0NiIgd2lkdGg9IjQ5MiIgaGVpZ2h0PSIxMiIgcng9IjYiIGZpbGw9InVybCgjZzNTdHJpcGUpIi8+CiAgICAgICAgPHJlY3QgeD0iMTEwIiB5PSI5NiIgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMjYiIHJ4PSIxNCIgZmlsbD0iI2YwZjVmMiIgc3Ryb2tlPSIjNWQ4ZDdmIiBzdHJva2Utd2lkdGg9IjIiLz4KICAgICAgICA8cmVjdCB4PSIxMzIiIHk9IjEyMiIgd2lkdGg9IjExNiIgaGVpZ2h0PSIxMiIgcng9IjYiIGZpbGw9IiMyNjQ4M2MiLz4KICAgICAgICA8cmVjdCB4PSIxMzIiIHk9IjE0NiIgd2lkdGg9Ijg4IiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iIzM1ODJiZSIvPgogICAgICAgIDxyZWN0IHg9IjEzMiIgeT0iMTY4IiB3aWR0aD0iMTA0IiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iI2QyZGE3ZSIvPgogICAgICAgIDxyZWN0IHg9IjMzMCIgeT0iOTYiIHdpZHRoPSIxNjAiIGhlaWdodD0iMTI2IiByeD0iMTQiIGZpbGw9IiMyNjQ4M2MiLz4KICAgICAgICA8Y2lyY2xlIGN4PSI0MTAiIGN5PSIxNDQiIHI9IjI0IiBmaWxsPSIjZmE3MmRjIiBvcGFjaXR5PSIwLjg4Ii8+CiAgICAgICAgPHJlY3QgeD0iMzY2IiB5PSIxODIiIHdpZHRoPSI4OCIgaGVpZ2h0PSIxMiIgcng9IjYiIGZpbGw9IiNkMmRhN2UiLz4KICAgICAgICA8dGV4dCB4PSIzMDAiIHk9IjMwMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzI2NDgzYyIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzAiIGZvbnQtd2VpZ2h0PSI4MDAiIGxldHRlci1zcGFjaW5nPSIxIj5ESUdJVEFMIEFTU0VUUzwvdGV4dD4KICAgICAgICA8dGV4dCB4PSIzMDAiIHk9IjMzOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzM1ODJiZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI3MDAiPlRlbXBsYXRlcyAmYW1wOyBSZWFkeSBLaXRzPC90ZXh0PgogICAgICA8L3N2Zz4=" alt="Studio visual" style="width:100%;height:100%;object-fit:contain;object-position:center center;"></div><div class="gallery-caption"><h3>Digital Product Kit</h3><p>Editable assets and structured templates for quick deployment.</p></div></article>
+    </div>
+  </div></section>
+  <section id="contact"><div class="container"><div class="contact-box">
+    <h2>Let's Build Something Useful</h2>
+    <p>Interested in custom ad images, marketing creatives, or a tailored browser app? Copy the email below and reach out directly.</p>
+    <div class="contact-email-display">mail@spmukherjee.co.in</div>
+    <div class="contact-actions">
+      <button type="button" class="btn btn-primary" id="copyEmailBtn">📋 COPY EMAIL ADDRESS</button>
+      <a href="mailto:mail@spmukherjee.co.in" class="btn btn-outline">✉️ OPEN EMAIL APP</a>
+    </div>
+    <div class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></div>
+  </div></div></section>
+</main>
+<footer class="site-footer"><div class="container"><div class="brand-name">Siva's Digital Creative Studio</div><p>CREATIVE ASSETS · MARKETING TOOLS · WEB APPS</p></div></footer>
+<script>
+  const mt = document.getElementById("menuToggle"), mn = document.getElementById("mainNav");
+  if (mt && mn) { mt.addEventListener("click", () => mn.classList.toggle("open")); mn.querySelectorAll("a").forEach(a => a.addEventListener("click", () => mn.classList.remove("open"))); }
+  const cb = document.getElementById("copyEmailBtn"), fb = document.getElementById("copyFeedback"), email = "mail@spmukherjee.co.in";
+  if (cb && fb) {
+    cb.addEventListener("click", async () => {
+      if (!email) { fb.style.color = "#b45309"; fb.textContent = "Contact email is not configured yet."; return; }
+      try {
+        if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(email);
+        else { const ta = document.createElement("textarea"); ta.value = email; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+        fb.style.color = "#26483c"; fb.textContent = "✓ Email copied! Paste it into your email app.";
+      } catch (e) { fb.style.color = "#b45309"; fb.textContent = "Copy blocked. Please copy manually: " + email; }
+    });
+  }
+</script>
 </body>
 </html>
