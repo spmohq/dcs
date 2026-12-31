@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siva's Digital Creative Studio</title>
+<link rel="icon" href="spm.ico">
+<style>
+  :root {
+    --primary: #26483c;
+    --accent: #3582be;
+    --bg: #f4f7f5;
+    --sage: #5d8d7f;
+    --chartreuse: #d2da7e;
+    --magenta: #fa72dc;
+    --surface: #ffffff;
+    --text: #1b2c25;
+    --muted: #4e635a;
+    --border: rgba(38, 72, 60, 0.14);
+    --radius: 18px;
+    --shadow: 0 18px 44px rgba(38, 72, 60, 0.12);
+    --gloss: linear-gradient(135deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.04) 55%, rgba(250, 114, 220, 0.08) 100%);
+    --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", "Hind Siliguri", sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background:
+      radial-gradient(circle at 12% 8%, rgba(53, 130, 190, 0.12), transparent 36%),
+      radial-gradient(circle at 88% 14%, rgba(250, 114, 220, 0.09), transparent 34%),
+      radial-gradient(circle at 50% 92%, rgba(210, 218, 126, 0.16), transparent 42%),
+      var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img { max-width: 100%; display: block; }
+
+  .container {
+    width: min(100% - 40px, 1140px);
+    margin: 0 auto;
+  }
+
+  /* Header & Navigation */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(244, 247, 245, 0.88));
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 6px 24px rgba(38, 72, 60, 0.06);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 78px;
+  }
+
+  .brand {
+    display: inline-flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--primary);
+    line-height: 1.15;
+  }
+
+  .brand-kicker {
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .brand-name {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--primary);
+  }
+
+  .main-nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .nav-link {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: color 0.2s ease;
+  }
+
+  .nav-link:hover { color: var(--accent); }
+
+  .nav-link.is-hidden { display: none !important; }
+
+  .btn {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+  }
+
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.04) 52%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .btn:hover { transform: translateY(-2px); }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--sage) 68%, var(--accent) 100%);
+    color: #ffffff;
+    box-shadow: 0 10px 24px rgba(38, 72, 60, 0.24), inset 0 1px 0 rgba(255,255,255,0.35);
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 14px 28px rgba(53, 130, 190, 0.32), inset 0 1px 0 rgba(255,255,255,0.45);
+  }
+
+  .btn-outline {
+    background: rgba(255, 255, 255, 0.78);
+    color: var(--primary);
+    border-color: rgba(38, 72, 60, 0.35);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
+  }
+
+  .btn-outline:hover {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+  }
+
+  .menu-toggle {
+    display: none;
+    background: rgba(255,255,255,0.8);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 1.2rem;
+    color: var(--primary);
+    cursor: pointer;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 82px 0 72px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(53, 130, 190, 0.14), rgba(210, 218, 126, 0.28));
+    border: 1px solid rgba(53, 130, 190, 0.28);
+    color: var(--primary);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.7);
+  }
+
+  .hero-kicker::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--magenta), var(--accent));
+  }
+
+  .hero h1 {
+    margin: 0 0 18px;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, var(--primary) 20%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero p {
+    margin: 0 0 28px;
+    font-size: 1.12rem;
+    color: var(--muted);
+    max-width: 560px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .media-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius);
+    background: linear-gradient(160deg, #ffffff 0%, #eef4f1 100%);
+    border: 1px solid rgba(38, 72, 60, 0.18);
+    box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,0.9);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .media-frame::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--gloss);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .media-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center center;
+  }
+
+  /* Sections */
+  section {
+    padding: 74px 0;
+  }
+
+  .section-alt {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(247, 250, 248, 0.96));
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-head {
+    text-align: center;
+    max-width: 660px;
+    margin: 0 auto 48px;
+  }
+
+  .section-head h2 {
+    margin: 0 0 12px;
+    font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+    letter-spacing: -0.025em;
+    color: var(--primary);
+  }
+
+  .section-head p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.05rem;
+  }
+
+  /* Services Grid */
+  .cards-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .card {
+    position: relative;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fbf9 100%);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--sage);
+    border-radius: var(--radius);
+    padding: 30px 26px;
+    box-shadow: 0 10px 28px rgba(38, 72, 60, 0.07), inset 0 1px 0 rgba(255,255,255,0.9);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  .card:nth-child(2) { border-top-color: var(--accent); }
+  .card:nth-child(3) { border-top-color: var(--magenta); }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+  }
+
+  .card-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(38, 72, 60, 0.12), rgba(53, 130, 190, 0.16));
+    border: 1px solid rgba(53, 130, 190, 0.22);
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    margin-bottom: 18px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
+  }
+
+  .card h3 {
+    margin: 0 0 10px;
+    font-size: 1.25rem;
+    color: var(--primary);
+  }
+
+  .card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+
+  /* About */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .about-copy h2 {
+    margin: 0 0 16px;
+    font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+    color: var(--primary);
+    letter-spacing: -0.025em;
+  }
+
+  .about-copy p {
+    margin: 0 0 16px;
+    color: var(--muted);
+    font-size: 1.02rem;
+  }
+
+  /* Showcase Gallery */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .gallery-item {
+    background: linear-gradient(180deg, #ffffff 0%, #f7faf8 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 10px 26px rgba(38, 72, 60, 0.08);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  .gallery-item:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+  }
+
+  .gallery-item .media-frame {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .gallery-caption {
+    padding: 18px 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .gallery-caption h3 {
+    margin: 0 0 6px;
+    font-size: 1.08rem;
+    color: var(--primary);
+  }
+
+  .gallery-caption p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+
+  /* Contact */
+  .contact-box {
+    position: relative;
+    max-width: 720px;
+    margin: 0 auto;
+    background: linear-gradient(145deg, #ffffff 0%, #eef4f1 100%);
+    border: 1px solid rgba(38, 72, 60, 0.2);
+    border-radius: 24px;
+    padding: 46px 36px;
+    text-align: center;
+    box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,0.95);
+    overflow: hidden;
+  }
+
+  .contact-box::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--sage), var(--accent), var(--chartreuse), var(--magenta));
+  }
+
+  .contact-box h2 {
+    margin: 0 0 12px;
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    color: var(--primary);
+  }
+
+  .contact-box p {
+    margin: 0 0 24px;
+    color: var(--muted);
+  }
+
+  .contact-email-display {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px dashed rgba(38, 72, 60, 0.35);
+    color: var(--primary);
+    font-weight: 700;
+    margin-bottom: 22px;
+    word-break: break-all;
+    box-shadow: inset 0 1px 3px rgba(38, 72, 60, 0.08);
+  }
+
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .copy-feedback {
+    margin-top: 14px;
+    min-height: 22px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  /* Footer */
+  .site-footer {
+    background: linear-gradient(135deg, #172d25 0%, var(--primary) 55%, #1e4666 100%);
+    color: #e2ebe7;
+    padding: 40px 0;
+    text-align: center;
+    border-top: 3px solid var(--chartreuse);
+  }
+
+  .site-footer .brand-name {
+    color: #ffffff;
+    font-size: 1.15rem;
+  }
+
+  .site-footer p {
+    margin: 8px 0 0;
+    font-size: 0.9rem;
+    color: rgba(210, 218, 126, 0.92);
+    letter-spacing: 0.06em;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero-grid, .about-grid, .cards-3, .gallery-grid {
+      grid-template-columns: 1fr;
+    }
+    .hero { padding: 54px 0; }
+    .hero-actions { justify-content: flex-start; }
+  }
+
+  @media (max-width: 720px) {
+    .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
+    .main-nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      flex-direction: column;
+      align-items: stretch;
+      padding: 16px 20px 22px;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+    .main-nav.open { display: flex; }
+    .contact-box { padding: 32px 20px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+
+  /* ==================== EDITOR-ONLY STYLES ==================== */
+  body.edit-mode [data-editable] {
+    outline: 1.5px dashed var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+    cursor: text;
+  }
+  body.edit-mode [data-editable]:focus {
+    outline: 2px solid var(--magenta);
+    background: rgba(250, 114, 220, 0.08);
+  }
+
+  body.image-select-mode .media-frame {
+    cursor: pointer;
+    outline: 2px dashed var(--accent);
+    outline-offset: 2px;
+  }
+  body.image-select-mode .media-frame::after {
+    content: "📷 REPLACE IMAGE";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(38, 72, 60, 0.78);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    opacity: 0;
+    transition: opacity 0.18s ease;
+    pointer-events: none;
+    z-index: 3;
+  }
+  body.image-select-mode .media-frame:hover::after,
+  body.image-select-mode .media-frame:focus-within::after {
+    opacity: 1;
+  }
+
+  #edit-launch {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 10000;
+    background: linear-gradient(135deg, #26483c 0%, #3582be 100%);
+    color: #ffffff;
+    border: 2px solid #d2da7e;
+    border-radius: 999px;
+    padding: 13px 20px;
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 14px 32px rgba(38, 72, 60, 0.38), inset 0 1px 0 rgba(255,255,255,0.4);
+    display: block;
+  }
+
+  /* Critical V5.8 Fix: Keep launcher visible in Preview Mode */
+  body.preview #editor { display: none !important; }
+  body.preview #edit-launch { display: block !important; }
+
+  #editor {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: min(350px, calc(100vw - 24px));
+    max-height: calc(100vh - 40px);
+    display: none;
+    flex-direction: column;
+    background: #ffffff;
+    color: #1b2c25;
+    border: 1px solid rgba(38, 72, 60, 0.25);
+    border-radius: 18px;
+    box-shadow: 0 26px 64px rgba(38, 72, 60, 0.3);
+    z-index: 10001;
+    overflow: hidden;
+    font-family: var(--font-sans);
+  }
+  #editor.open { display: flex; }
+
+  .editor-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    background: linear-gradient(135deg, #26483c 0%, #3582be 100%);
+    color: #ffffff;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+  }
+  .editor-header:active { cursor: grabbing; }
+  .editor-title { font-size: 0.92rem; font-weight: 800; }
+  .editor-close {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: #fff;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+
+  .editor-body {
+    padding: 14px 16px;
+    overflow-y: auto;
+    display: grid;
+    gap: 16px;
+    font-size: 0.86rem;
+  }
+
+  .editor-group {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    display: grid;
+    gap: 8px;
+    background: #fafcfb;
+  }
+  .editor-group-title {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #26483c;
+  }
+  .editor-input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid rgba(38, 72, 60, 0.25);
+    border-radius: 8px;
+    font: inherit;
+    color: #1b2c25;
+    background: #ffffff;
+  }
+  .color-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .color-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.74rem;
+    color: #4e635a;
+  }
+  .color-item input[type="color"] {
+    width: 100%;
+    height: 34px;
+    border: 1px solid rgba(38, 72, 60, 0.25);
+    border-radius: 6px;
+    padding: 2px;
+    background: #fff;
+    cursor: pointer;
+  }
+  .editor-btn {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(38, 72, 60, 0.25);
+    background: #eef4f1;
+    color: #26483c;
+    font: 700 0.84rem var(--font-sans);
+    cursor: pointer;
+  }
+  .editor-btn:hover { background: #dfe9e4; }
+  .editor-btn-accent {
+    background: linear-gradient(135deg, #3582be, #5d8d7f);
+    color: #fff;
+    border-color: #26483c;
+  }
+  .editor-btn-accent:hover { filter: brightness(1.06); }
+  .editor-btn-live {
+    background: linear-gradient(135deg, #26483c, #1e4666);
+    color: #fff;
+    border-color: #26483c;
+  }
+  .editor-btn-live:hover { filter: brightness(1.08); }
+  .editor-hint {
+    font-size: 0.76rem;
+    color: #4e635a;
+    line-height: 1.4;
+    margin: 0;
+  }
+  .editor-status {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #3582be;
+    min-height: 16px;
+  }
+  .editor-mode-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+</style>
+</head>
+<body class="preview">
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#top" class="brand">
+      <span class="brand-kicker" data-editable data-key="brandKicker">CREATIVE ASSETS · MARKETING TOOLS · WEB APPS</span>
+      <span class="brand-name" data-editable data-key="brandName">Siva's Digital Creative Studio</span>
+    </a>
+
+    <button class="menu-toggle" type="button" id="menuToggle" aria-label="Toggle menu">☰</button>
+
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="#services" class="nav-link" data-nav="nav1">Services</a>
+      <a href="#about" class="nav-link" data-nav="nav2">About</a>
+      <a href="#showcase" class="nav-link" data-nav="nav3">Showcase</a>
+      <a href="#contact" class="btn btn-primary" data-editable data-key="headerCta">Get in Touch</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-kicker" data-editable data-key="heroKicker">CREATIVE ASSETS · MARKETING TOOLS · WEB APPS</span>
+        <h1 data-editable data-key="heroTitle">Siva's Digital Creative Studio</h1>
+        <p data-editable data-key="heroSubtitle">High-impact ad images, marketing creatives, browser apps, and custom digital products crafted to help modern brands stand out and work smarter.</p>
+        <div class="hero-actions">
+          <a href="#showcase" class="btn btn-primary" data-editable data-key="heroBtn1">Explore Work</a>
+          <a href="#contact" class="btn btn-outline" data-editable data-key="heroBtn2">Start a Project</a>
+        </div>
+      </div>
+
+      <div class="media-frame" data-media-id="heroMedia" tabindex="0" aria-label="Hero showcase artwork">
+        <img alt="Siva's Digital Creative Studio showcase artwork" id="img-heroMedia">
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="section-alt">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-editable data-key="servicesTitle">What We Create</h2>
+        <p data-editable data-key="servicesSubtitle">Purpose-built creative assets and lightweight browser tools designed for practical business growth.</p>
+      </div>
+
+      <div class="cards-3">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          </div>
+          <h3 data-editable data-key="srv1Title">Ad Images &amp; Creatives</h3>
+          <p data-editable data-key="srv1Desc">Scroll-stopping promotional visuals, social media ad sets, and campaign-ready graphics tailored to your audience.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8h20M8 14l2 2 4-4"/></svg>
+          </div>
+          <h3 data-editable data-key="srv2Title">Browser Apps &amp; Web Tools</h3>
+          <p data-editable data-key="srv2Desc">Fast, single-file browser utilities and interactive web apps that simplify marketing workflows with zero complex setup.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3 data-editable data-key="srv3Title">Digital Products</h3>
+          <p data-editable data-key="srv3Desc">Custom templates, HTML sales letters, lead tools, and ready-to-deploy digital assets built for real-world use.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container about-grid">
+      <div class="media-frame" data-media-id="aboutMedia" tabindex="0" aria-label="About studio visual">
+        <img alt="Studio workflow and design process visual" id="img-aboutMedia">
+      </div>
+
+      <div class="about-copy">
+        <h2 data-editable data-key="aboutTitle">Built for Clarity, Speed &amp; Real Results</h2>
+        <p data-editable data-key="aboutP1">Siva's Digital Creative Studio focuses on practical digital craftsmanship—combining clean visual design with lightweight browser-based tools.</p>
+        <p data-editable data-key="aboutP2">Whether you need a fresh set of marketing creatives, a custom web app, or a ready-to-launch digital asset, every deliverable is built to be simple to use and easy to customize.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="showcase" class="section-alt">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-editable data-key="showcaseTitle">Featured Showcase</h2>
+        <p data-editable data-key="showcaseSubtitle">Replace these studio visuals with your own ad creatives, web app screenshots, or digital product previews.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <article class="gallery-item">
+          <div class="media-frame" data-media-id="gal1Media" tabindex="0" aria-label="Ad creative showcase">
+            <img alt="Campaign Ad Set showcase" id="img-gal1Media">
+          </div>
+          <div class="gallery-caption">
+            <h3 data-editable data-key="gal1Title">Campaign Ad Set</h3>
+            <p data-editable data-key="gal1Desc">Multi-format marketing visuals ready for social and display ads.</p>
+          </div>
+        </article>
+
+        <article class="gallery-item">
+          <div class="media-frame" data-media-id="gal2Media" tabindex="0" aria-label="Browser app showcase">
+            <img alt="Marketing Web Tool showcase" id="img-gal2Media">
+          </div>
+          <div class="gallery-caption">
+            <h3 data-editable data-key="gal2Title">Marketing Web Tool</h3>
+            <p data-editable data-key="gal2Desc">Lightweight browser utility built for speed and zero installation.</p>
+          </div>
+        </article>
+
+        <article class="gallery-item">
+          <div class="media-frame" data-media-id="gal3Media" tabindex="0" aria-label="Digital product showcase">
+            <img alt="Digital Product Kit showcase" id="img-gal3Media">
+          </div>
+          <div class="gallery-caption">
+            <h3 data-editable data-key="gal3Title">Digital Product Kit</h3>
+            <p data-editable data-key="gal3Desc">Editable assets and structured templates for quick deployment.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <h2 data-editable data-key="contactTitle">Let's Build Something Useful</h2>
+        <p data-editable data-key="contactSubtitle">Interested in custom ad images, marketing creatives, or a tailored browser app? Copy the email below and reach out directly.</p>
+        <div class="contact-email-display" id="contactEmailDisplay">mail@spmukherjee.co.in</div>
+        <div class="contact-actions">
+          <button type="button" class="btn btn-primary" id="copyEmailBtn">📋 COPY EMAIL ADDRESS</button>
+          <a href="mailto:mail@spmukherjee.co.in" class="btn btn-outline" id="mailtoLink">✉️ OPEN EMAIL APP</a>
+        </div>
+        <div class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="brand-name" id="footerBrandName">Siva's Digital Creative Studio</div>
+    <p data-editable data-key="footerNote">CREATIVE ASSETS · MARKETING TOOLS · WEB APPS</p>
+  </div>
+</footer>
+
+<!-- ==================== EDITOR UI (MASTER ONLY) ==================== -->
+<button type="button" id="edit-launch">✏️ EDIT MY WEBSITE</button>
+
+<aside id="editor" aria-label="Visual Website Editor">
+  <div class="editor-header" id="editorDragHandle">
+    <span class="editor-title">✏️ Visual Website Editor</span>
+    <button type="button" class="editor-close" id="editorClose" aria-label="Close editor">✕</button>
+  </div>
+  <div class="editor-body">
+    <div class="editor-mode-row">
+      <button type="button" class="editor-btn editor-btn-accent" id="btnEditMode">✏️ Edit Mode</button>
+      <button type="button" class="editor-btn" id="btnPreviewMode">👁️ Preview Website</button>
+    </div>
+
+    <div class="editor-group">
+      <div class="editor-group-title">🏷️ BUSINESS / WEBSITE NAME</div>
+      <input type="text" class="editor-input" id="inputBrandName" value="Siva's Digital Creative Studio" placeholder="Your Business Name">
+    </div>
+
+    <div class="editor-group">
+      <div class="editor-group-title">📧 BUSINESS CONTACT EMAIL</div>
+      <input type="email" class="editor-input" id="inputEmail" value="mail@spmukherjee.co.in" placeholder="you@example.com">
+      <button type="button" class="editor-btn" id="saveEmailBtn">Save Email</button>
+      <div class="editor-status" id="emailStatus"></div>
+    </div>
+
+    <div class="editor-group">
+      <div class="editor-group-title">🧭 EDIT NAVIGATION MENU</div>
+      <input type="text" class="editor-input" data-nav-input="nav1" value="Services" placeholder="Services (blank hides)">
+      <input type="text" class="editor-input" data-nav-input="nav2" value="About" placeholder="About (blank hides)">
+      <input type="text" class="editor-input" data-nav-input="nav3" value="Showcase" placeholder="Showcase (blank hides)">
+      <p class="editor-hint">Leave a field blank to hide that menu link without leaving a gap.</p>
+    </div>
+
+    <div class="editor-group">
+      <div class="editor-group-title">🎨 WEBSITE COLORS</div>
+      <div class="color-row">
+        <label class="color-item">Primary<input type="color" id="colorPrimary" value="#26483c"></label>
+        <label class="color-item">Accent<input type="color" id="colorAccent" value="#3582be"></label>
+        <label class="color-item">Background<input type="color" id="colorBg" value="#f4f7f5"></label>
+      </div>
+    </div>
+
+    <div class="editor-group">
+      <div class="editor-group-title">📷 CHOOSE A PICTURE TO REPLACE</div>
+      <button type="button" class="editor-btn" id="btnPickImage">📷 CHOOSE A PICTURE TO REPLACE</button>
+      <button type="button" class="editor-btn" id="btnResetImages">↺ Restore Original Visuals</button>
+      <input type="file" id="hiddenFileInput" accept="image/*" style="display:none;">
+      <div class="editor-status" id="imageStatus"></div>
+      <p class="editor-hint">Uploaded photos use automatic no-crop fitting (<code>object-fit: contain</code>).</p>
+    </div>
+
+    <div class="editor-group">
+      <button type="button" class="editor-btn editor-btn-live" id="btnDownloadLive">🌐 DOWNLOAD LIVE WEBSITE</button>
+      <div class="editor-status" id="exportStatus"></div>
+      <p class="editor-hint">Downloads a clean <code>index.html</code> with all editing controls physically removed.</p>
+    </div>
+  </div>
+</aside>
+
+<script>
+(function () {
+  const STORAGE_KEY = "siva_studio_master_v58_glossy_b64";
+  const body = document.body;
+  const editor = document.getElementById("editor");
+  const editLaunch = document.getElementById("edit-launch");
+  const editorClose = document.getElementById("editorClose");
+  const btnEditMode = document.getElementById("btnEditMode");
+  const btnPreviewMode = document.getElementById("btnPreviewMode");
+  const menuToggle = document.getElementById("menuToggle");
+  const mainNav = document.getElementById("mainNav");
+
+  // Helper: Encode SVG markup cleanly to base64 data URI
+  function svgToBase64(svgString) {
+    return "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(svgString.trim())));
+  }
+
+  // High-craft embedded base64 artwork matching Couleurs aléatoires 185 palette
+  const defaultBase64Images = {
+    heroMedia: svgToBase64(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+        <defs>
+          <linearGradient id="hgBg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1b352c"/>
+            <stop offset="50%" stop-color="#26483c"/>
+            <stop offset="100%" stop-color="#1e4d73"/>
+          </linearGradient>
+          <linearGradient id="hgAccent" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#d2da7e"/>
+            <stop offset="100%" stop-color="#fa72dc"/>
+          </linearGradient>
+          <linearGradient id="hgBlue" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#3582be"/>
+            <stop offset="100%" stop-color="#5d8d7f"/>
+          </linearGradient>
+          <linearGradient id="hgGloss" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="600" rx="24" fill="url(#hgBg)"/>
+        <circle cx="670" cy="110" r="160" fill="#fa72dc" opacity="0.22"/>
+        <circle cx="130" cy="510" r="180" fill="#d2da7e" opacity="0.20"/>
+        <circle cx="420" cy="90" r="90" fill="#3582be" opacity="0.25"/>
+        <!-- Main glossy studio window -->
+        <rect x="76" y="88" width="440" height="300" rx="20" fill="#13261f" stroke="#5d8d7f" stroke-width="2"/>
+        <rect x="76" y="88" width="440" height="44" rx="20" fill="url(#hgGloss)"/>
+        <circle cx="108" cy="110" r="6" fill="#fa72dc"/>
+        <circle cx="128" cy="110" r="6" fill="#d2da7e"/>
+        <circle cx="148" cy="110" r="6" fill="#3582be"/>
+        <rect x="108" y="152" width="160" height="16" rx="8" fill="url(#hgAccent)"/>
+        <rect x="108" y="182" width="350" height="10" rx="5" fill="#d6e4de" opacity="0.5"/>
+        <rect x="108" y="202" width="270" height="10" rx="5" fill="#d6e4de" opacity="0.32"/>
+        <!-- Inner mini cards -->
+        <rect x="108" y="236" width="180" height="122" rx="14" fill="#26483c" stroke="#d2da7e" stroke-width="1.5"/>
+        <rect x="128" y="258" width="48" height="48" rx="10" fill="url(#hgBlue)"/>
+        <rect x="188" y="266" width="76" height="10" rx="5" fill="#ffffff" opacity="0.8"/>
+        <rect x="188" y="286" width="56" height="8" rx="4" fill="#d2da7e" opacity="0.85"/>
+        <rect x="128" y="324" width="136" height="10" rx="5" fill="#5d8d7f"/>
+        <rect x="308" y="236" width="180" height="122" rx="14" fill="#26483c" stroke="#fa72dc" stroke-width="1.5"/>
+        <path d="M332 332 L364 294 L394 316 L432 266 L466 332 Z" fill="url(#hgAccent)" opacity="0.85"/>
+        <circle cx="352" cy="272" r="10" fill="#d2da7e"/>
+        <!-- Floating brand badge card -->
+        <rect x="430" y="262" width="296" height="250" rx="22" fill="#10221c" stroke="#d2da7e" stroke-width="2.5"/>
+        <rect x="430" y="262" width="296" height="120" rx="22" fill="url(#hgGloss)"/>
+        <rect x="462" y="294" width="56" height="8" rx="4" fill="#fa72dc"/>
+        <text x="462" y="346" fill="#ffffff" font-family="sans-serif" font-size="38" font-weight="800" letter-spacing="1">SIVA'S</text>
+        <text x="462" y="382" fill="#d2da7e" font-family="sans-serif" font-size="17" font-weight="800" letter-spacing="2.5">CREATIVE STUDIO</text>
+        <rect x="462" y="410" width="220" height="10" rx="5" fill="#5d8d7f"/>
+        <rect x="462" y="432" width="160" height="10" rx="5" fill="#3582be"/>
+        <rect x="462" y="462" width="136" height="26" rx="13" fill="url(#hgAccent)"/>
+      </svg>
+    `),
+
+    aboutMedia: svgToBase64(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+        <defs>
+          <linearGradient id="abBg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#eaf1ed"/>
+            <stop offset="100%" stop-color="#f7faf8"/>
+          </linearGradient>
+          <linearGradient id="abBar" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#26483c"/>
+            <stop offset="35%" stop-color="#5d8d7f"/>
+            <stop offset="65%" stop-color="#3582be"/>
+            <stop offset="85%" stop-color="#d2da7e"/>
+            <stop offset="100%" stop-color="#fa72dc"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="600" rx="24" fill="url(#abBg)"/>
+        <rect x="64" y="74" width="672" height="452" rx="24" fill="#ffffff" stroke="#5d8d7f" stroke-opacity="0.35" stroke-width="2"/>
+        <rect x="64" y="74" width="672" height="10" rx="5" fill="url(#abBar)"/>
+        <!-- Step 01 -->
+        <rect x="108" y="138" width="180" height="196" rx="18" fill="#26483c"/>
+        <text x="198" y="218" text-anchor="middle" fill="#d2da7e" font-family="sans-serif" font-size="48" font-weight="800">01</text>
+        <text x="198" y="264" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="16" font-weight="700">CONCEPT</text>
+        <text x="198" y="288" text-anchor="middle" fill="#c7d8d1" font-family="sans-serif" font-size="13">&amp; Strategy</text>
+        <!-- Step 02 -->
+        <rect x="310" y="138" width="180" height="196" rx="18" fill="#3582be"/>
+        <text x="400" y="218" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="48" font-weight="800">02</text>
+        <text x="400" y="264" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="16" font-weight="700">CRAFT</text>
+        <text x="400" y="288" text-anchor="middle" fill="#dcebf6" font-family="sans-serif" font-size="13">Design &amp; Code</text>
+        <!-- Step 03 -->
+        <rect x="512" y="138" width="180" height="196" rx="18" fill="#5d8d7f"/>
+        <text x="602" y="218" text-anchor="middle" fill="#d2da7e" font-family="sans-serif" font-size="48" font-weight="800">03</text>
+        <text x="602" y="264" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="16" font-weight="700">DELIVER</text>
+        <text x="602" y="288" text-anchor="middle" fill="#e6f0ec" font-family="sans-serif" font-size="13">Ready to Launch</text>
+        <!-- Progress bar & label -->
+        <rect x="108" y="378" width="584" height="18" rx="9" fill="#e4ede8"/>
+        <rect x="108" y="378" width="460" height="18" rx="9" fill="url(#abBar)"/>
+        <text x="400" y="458" text-anchor="middle" fill="#26483c" font-family="sans-serif" font-size="20" font-weight="800" letter-spacing="1.5">CREATIVE ASSETS · MARKETING TOOLS · WEB APPS</text>
+      </svg>
+    `),
+
+    gal1Media: svgToBase64(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450">
+        <defs>
+          <linearGradient id="g1Bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#26483c"/>
+            <stop offset="100%" stop-color="#173028"/>
+          </linearGradient>
+          <linearGradient id="g1Pop" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#d2da7e"/>
+            <stop offset="100%" stop-color="#fa72dc"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="450" fill="url(#g1Bg)"/>
+        <circle cx="510" cy="90" r="100" fill="#fa72dc" opacity="0.22"/>
+        <circle cx="90" cy="390" r="110" fill="#d2da7e" opacity="0.18"/>
+        <rect x="54" y="46" width="492" height="358" rx="20" fill="#183229" stroke="#d2da7e" stroke-width="2"/>
+        <rect x="86" y="82" width="190" height="150" rx="14" fill="#26483c" stroke="#5d8d7f" stroke-width="2"/>
+        <circle cx="146" cy="138" r="24" fill="url(#g1Pop)"/>
+        <rect x="108" y="182" width="144" height="12" rx="6" fill="#d2da7e"/>
+        <rect x="108" y="204" width="104" height="8" rx="4" fill="#c7d8d1" opacity="0.6"/>
+        <rect x="296" y="82" width="218" height="150" rx="14" fill="#3582be" opacity="0.9"/>
+        <text x="405" y="152" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="24" font-weight="800">AD SET</text>
+        <text x="405" y="182" text-anchor="middle" fill="#d2da7e" font-family="sans-serif" font-size="14" font-weight="700">SOCIAL · DISPLAY</text>
+        <text x="300" y="302" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="30" font-weight="800" letter-spacing="1">AD CREATIVES</text>
+        <text x="300" y="338" text-anchor="middle" fill="#d2da7e" font-family="sans-serif" font-size="16" font-weight="700">Campaign Visuals &amp; Banners</text>
+      </svg>
+    `),
+
+    gal2Media: svgToBase64(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450">
+        <defs>
+          <linearGradient id="g2Bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#3582be"/>
+            <stop offset="100%" stop-color="#1b3f5e"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="450" fill="url(#g2Bg)"/>
+        <circle cx="520" cy="360" r="120" fill="#d2da7e" opacity="0.20"/>
+        <rect x="54" y="46" width="492" height="358" rx="20" fill="#142d44" stroke="#d2da7e" stroke-width="2"/>
+        <rect x="54" y="46" width="492" height="40" rx="20" fill="#1f4668"/>
+        <circle cx="84" cy="66" r="6" fill="#fa72dc"/>
+        <circle cx="104" cy="66" r="6" fill="#d2da7e"/>
+        <circle cx="124" cy="66" r="6" fill="#5d8d7f"/>
+        <rect x="92" y="114" width="150" height="110" rx="12" fill="#26483c" stroke="#5d8d7f" stroke-width="2"/>
+        <rect x="112" y="140" width="110" height="12" rx="6" fill="#d2da7e"/>
+        <rect x="112" y="164" width="80" height="10" rx="5" fill="#ffffff" opacity="0.7"/>
+        <rect x="112" y="186" width="94" height="10" rx="5" fill="#fa72dc"/>
+        <rect x="262" y="114" width="246" height="110" rx="12" fill="#1d4466" stroke="#3582be" stroke-width="2"/>
+        <rect x="284" y="142" width="160" height="12" rx="6" fill="#ffffff" opacity="0.85"/>
+        <rect x="284" y="166" width="200" height="10" rx="5" fill="#d2da7e" opacity="0.8"/>
+        <rect x="284" y="188" width="120" height="10" rx="5" fill="#5d8d7f"/>
+        <text x="300" y="302" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="30" font-weight="800" letter-spacing="1">BROWSER APPS</text>
+        <text x="300" y="338" text-anchor="middle" fill="#d2da7e" font-family="sans-serif" font-size="16" font-weight="700">Interactive Single-File Tools</text>
+      </svg>
+    `),
+
+    gal3Media: svgToBase64(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450">
+        <defs>
+          <linearGradient id="g3Bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#5d8d7f"/>
+            <stop offset="100%" stop-color="#26483c"/>
+          </linearGradient>
+          <linearGradient id="g3Stripe" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#d2da7e"/>
+            <stop offset="100%" stop-color="#fa72dc"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="450" fill="url(#g3Bg)"/>
+        <rect x="54" y="46" width="492" height="358" rx="20" fill="#ffffff" stroke="#fa72dc" stroke-width="2.5"/>
+        <rect x="54" y="46" width="492" height="12" rx="6" fill="url(#g3Stripe)"/>
+        <rect x="110" y="96" width="160" height="126" rx="14" fill="#f0f5f2" stroke="#5d8d7f" stroke-width="2"/>
+        <rect x="132" y="122" width="116" height="12" rx="6" fill="#26483c"/>
+        <rect x="132" y="146" width="88" height="10" rx="5" fill="#3582be"/>
+        <rect x="132" y="168" width="104" height="10" rx="5" fill="#d2da7e"/>
+        <rect x="330" y="96" width="160" height="126" rx="14" fill="#26483c"/>
+        <circle cx="410" cy="144" r="24" fill="#fa72dc" opacity="0.88"/>
+        <rect x="366" y="182" width="88" height="12" rx="6" fill="#d2da7e"/>
+        <text x="300" y="302" text-anchor="middle" fill="#26483c" font-family="sans-serif" font-size="30" font-weight="800" letter-spacing="1">DIGITAL ASSETS</text>
+        <text x="300" y="338" text-anchor="middle" fill="#3582be" font-family="sans-serif" font-size="16" font-weight="700">Templates &amp; Ready Kits</text>
+      </svg>
+    `)
+  };
+
+  // Default State
+  const state = {
+    texts: {},
+    nav: { nav1: "Services", nav2: "About", nav3: "Showcase" },
+    colors: { primary: "#26483c", accent: "#3582be", bg: "#f4f7f5" },
+    email: "mail@spmukherjee.co.in",
+    images: {}
+  };
+
+  // Capture initial text
+  document.querySelectorAll("[data-editable]").forEach(el => {
+    state.texts[el.dataset.key] = el.textContent.trim();
+  });
+
+  // Safe localStorage load
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (saved.texts) Object.assign(state.texts, saved.texts);
+      if (saved.nav) Object.assign(state.nav, saved.nav);
+      if (saved.colors) Object.assign(state.colors, saved.colors);
+      if (typeof saved.email === "string" && saved.email.trim()) state.email = saved.email;
+      if (saved.images) Object.assign(state.images, saved.images);
+    } catch (e) { /* storage disabled or unavailable */ }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      const status = document.getElementById("exportStatus");
+      if (status) status.textContent = "Note: Browser storage full or disabled.";
+    }
+  }
+
+  function applyState() {
+    // Texts
+    document.querySelectorAll("[data-editable]").forEach(el => {
+      const k = el.dataset.key;
+      if (state.texts[k] !== undefined) el.textContent = state.texts[k];
+    });
+
+    // Brand sync
+    const bName = state.texts.brandName || "Siva's Digital Creative Studio";
+    document.title = bName;
+    document.getElementById("footerBrandName").textContent = bName;
+    document.getElementById("inputBrandName").value = bName;
+
+    // Navigation
+    ["nav1", "nav2", "nav3"].forEach(id => {
+      const label = (state.nav[id] || "").trim();
+      const link = document.querySelector(`[data-nav="${id}"]`);
+      const input = document.querySelector(`[data-nav-input="${id}"]`);
+      if (input) input.value = state.nav[id] || "";
+      if (link) {
+        if (!label) {
+          link.classList.add("is-hidden");
+        } else {
+          link.classList.remove("is-hidden");
+          link.textContent = label;
+        }
+      }
+    });
+
+    // Colors
+    document.documentElement.style.setProperty("--primary", state.colors.primary);
+    document.documentElement.style.setProperty("--accent", state.colors.accent);
+    document.documentElement.style.setProperty("--bg", state.colors.bg);
+    document.getElementById("colorPrimary").value = state.colors.primary;
+    document.getElementById("colorAccent").value = state.colors.accent;
+    document.getElementById("colorBg").value = state.colors.bg;
+
+    // Email
+    document.getElementById("inputEmail").value = state.email;
+    const disp = document.getElementById("contactEmailDisplay");
+    const mailto = document.getElementById("mailtoLink");
+    if (state.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.email)) {
+      disp.textContent = state.email;
+      mailto.href = "mailto:" + state.email;
+      mailto.style.display = "inline-flex";
+    } else {
+      disp.textContent = "No email configured yet";
+      mailto.href = "#";
+      mailto.style.display = "none";
+    }
+
+    // Images (Base64 defaults or user uploaded replacements)
+    document.querySelectorAll("[data-media-id]").forEach(el => {
+      const id = el.dataset.mediaId;
+      const src = state.images[id] || defaultBase64Images[id];
+      if (src) {
+        el.innerHTML = `<img src="${src}" alt="Studio visual" style="width:100%;height:100%;object-fit:contain;object-position:center center;">`;
+      }
+    });
+  }
+
+  // Mobile Menu
+  menuToggle.addEventListener("click", () => mainNav.classList.toggle("open"));
+  mainNav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => mainNav.classList.remove("open")));
+
+  // Edit / Preview Mode (Critical V5.8 Fix)
+  let imageSelectMode = false;
+  let activeMediaId = null;
+
+  function setEditMode() {
+    body.classList.remove("preview");
+    body.classList.add("edit-mode");
+    editor.classList.add("open");
+    document.querySelectorAll("[data-editable]").forEach(el => el.setAttribute("contenteditable", "true"));
+  }
+
+  function setPreviewMode() {
+    imageSelectMode = false;
+    body.classList.remove("image-select-mode", "edit-mode");
+    body.classList.add("preview");
+    editor.classList.remove("open");
+    document.querySelectorAll("[data-editable]").forEach(el => el.removeAttribute("contenteditable"));
+    document.getElementById("imageStatus").textContent = "";
+  }
+
+  editLaunch.addEventListener("click", setEditMode);
+  btnEditMode.addEventListener("click", setEditMode);
+  btnPreviewMode.addEventListener("click", setPreviewMode);
+  editorClose.addEventListener("click", setPreviewMode);
+
+  // Direct Text Editing
+  document.querySelectorAll("[data-editable]").forEach(el => {
+    el.addEventListener("paste", e => {
+      e.preventDefault();
+      const text = (e.clipboardData || window.clipboardData).getData("text/plain");
+      document.execCommand("insertText", false, text);
+    });
+    el.addEventListener("input", () => {
+      state.texts[el.dataset.key] = el.textContent;
+      if (el.dataset.key === "brandName") {
+        document.title = el.textContent.trim() || "Siva's Digital Creative Studio";
+        document.getElementById("footerBrandName").textContent = document.title;
+        document.getElementById("inputBrandName").value = el.textContent;
+      }
+      saveState();
+    });
+    el.addEventListener("click", e => {
+      if (body.classList.contains("edit-mode") && el.tagName === "A") {
+        e.preventDefault();
+      }
+    });
+  });
+
+  // Business Name Input
+  document.getElementById("inputBrandName").addEventListener("input", e => {
+    state.texts.brandName = e.target.value;
+    applyState();
+    saveState();
+  });
+
+  // Navigation Inputs
+  document.querySelectorAll("[data-nav-input]").forEach(input => {
+    input.addEventListener("input", e => {
+      state.nav[input.dataset.navInput] = e.target.value;
+      applyState();
+      saveState();
+    });
+  });
+
+  // Colors
+  ["colorPrimary", "colorAccent", "colorBg"].forEach(id => {
+    document.getElementById(id).addEventListener("input", e => {
+      if (id === "colorPrimary") state.colors.primary = e.target.value;
+      if (id === "colorAccent") state.colors.accent = e.target.value;
+      if (id === "colorBg") state.colors.bg = e.target.value;
+      applyState();
+      saveState();
+    });
+  });
+
+  // Email Save
+  document.getElementById("saveEmailBtn").addEventListener("click", () => {
+    const val = document.getElementById("inputEmail").value.trim();
+    const status = document.getElementById("emailStatus");
+    if (val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+      status.textContent = "Please enter a valid email address.";
+      return;
+    }
+    state.email = val;
+    applyState();
+    saveState();
+    status.textContent = val ? "✓ Email saved!" : "Email cleared.";
+  });
+
+  // Visitor Contact Copy Button
+  function bindCopyEmail() {
+    const copyBtn = document.getElementById("copyEmailBtn");
+    const feedback = document.getElementById("copyFeedback");
+    copyBtn.addEventListener("click", async () => {
+      const email = state.email.trim();
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        feedback.style.color = "#b45309";
+        feedback.textContent = "Please add a valid business email in the editor first.";
+        return;
+      }
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(email);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = email;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        }
+        feedback.style.color = "#26483c";
+        feedback.textContent = "✓ Email copied! Paste it into your email app.";
+      } catch (err) {
+        feedback.style.color = "#b45309";
+        feedback.textContent = "Copy blocked. Please copy manually: " + email;
+      }
+    });
+  }
+  bindCopyEmail();
+
+  // Hover-and-Replace Photos
+  const btnPickImage = document.getElementById("btnPickImage");
+  const hiddenFileInput = document.getElementById("hiddenFileInput");
+  const imageStatus = document.getElementById("imageStatus");
+
+  btnPickImage.addEventListener("click", () => {
+    imageSelectMode = true;
+    body.classList.add("image-select-mode");
+    imageStatus.textContent = "Hover over the picture you want to replace, then click it.";
+  });
+
+  document.querySelectorAll("[data-media-id]").forEach(el => {
+    el.addEventListener("click", () => {
+      if (!imageSelectMode) return;
+      activeMediaId = el.dataset.mediaId;
+      hiddenFileInput.value = "";
+      hiddenFileInput.click();
+    });
+  });
+
+  hiddenFileInput.addEventListener("change", () => {
+    const file = hiddenFileInput.files && hiddenFileInput.files[0];
+    if (!file || !activeMediaId) return;
+    if (!file.type.startsWith("image/")) {
+      imageStatus.textContent = "Please select a valid image file.";
+      return;
+    }
+    if (file.size > 4 * 1024 * 1024) {
+      imageStatus.textContent = "Warning: Large image (over 4MB) may exceed browser storage.";
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      state.images[activeMediaId] = reader.result;
+      imageSelectMode = false;
+      body.classList.remove("image-select-mode");
+      applyState();
+      saveState();
+      imageStatus.textContent = "✓ Image updated with no-crop fitting!";
+    };
+    reader.readAsDataURL(file);
+  });
+
+  document.getElementById("btnResetImages").addEventListener("click", () => {
+    state.images = {};
+    applyState();
+    saveState();
+    imageStatus.textContent = "✓ Original visuals restored.";
+  });
+
+  // Draggable Editor Panel
+  const handle = document.getElementById("editorDragHandle");
+  let dragging = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+  handle.addEventListener("pointerdown", e => {
+    if (e.target.closest("button")) return;
+    dragging = true;
+    const rect = editor.getBoundingClientRect();
+    origLeft = rect.left;
+    origTop = rect.top;
+    startX = e.clientX;
+    startY = e.clientY;
+    editor.style.right = "auto";
+    editor.style.left = origLeft + "px";
+    editor.style.top = origTop + "px";
+    handle.setPointerCapture(e.pointerId);
+  });
+
+  handle.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    const maxL = window.innerWidth - editor.offsetWidth;
+    const maxT = window.innerHeight - 60;
+    editor.style.left = Math.max(0, Math.min(maxL, origLeft + dx)) + "px";
+    editor.style.top = Math.max(0, Math.min(maxT, origTop + dy)) + "px";
+  });
+
+  handle.addEventListener("pointerup", () => { dragging = false; });
+
+  // HTML Escape Helper
+  function esc(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  // Live Export (Physically Removes All Editor Code)
+  document.getElementById("btnDownloadLive").addEventListener("click", () => {
+    const exportStatus = document.getElementById("exportStatus");
+    try {
+      const t = state.texts;
+      const brand = esc(t.brandName || "Siva's Digital Creative Studio");
+      const navHtml = [
+        { id: "nav1", href: "#services" },
+        { id: "nav2", href: "#about" },
+        { id: "nav3", href: "#showcase" }
+      ].map(item => {
+        const label = (state.nav[item.id] || "").trim();
+        return label ? `<a href="${item.href}" class="nav-link">${esc(label)}</a>` : "";
+      }).join("\n      ");
+
+      const getMediaHtml = id => {
+        const src = state.images[id] || defaultBase64Images[id] || "";
+        return src ? `<img src="${src}" alt="Studio visual" style="width:100%;height:100%;object-fit:contain;object-position:center center;">` : "";
+      };
+
+      const validEmail = state.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.email) ? state.email.trim() : "";
+
+      const liveHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${brand}</title>
+<link rel="icon" href="spm.ico">
+<style>
+  :root {
+    --primary: ${esc(state.colors.primary)};
+    --accent: ${esc(state.colors.accent)};
+    --bg: ${esc(state.colors.bg)};
+    --sage: #5d8d7f;
+    --chartreuse: #d2da7e;
+    --magenta: #fa72dc;
+    --surface: #ffffff;
+    --text: #1b2c25;
+    --muted: #4e635a;
+    --border: rgba(38, 72, 60, 0.14);
+    --radius: 18px;
+    --shadow: 0 18px 44px rgba(38, 72, 60, 0.12);
+    --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", "Hind Siliguri", sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: var(--font-sans); background: radial-gradient(circle at 12% 8%, rgba(53, 130, 190, 0.12), transparent 36%), radial-gradient(circle at 88% 14%, rgba(250, 114, 220, 0.09), transparent 34%), radial-gradient(circle at 50% 92%, rgba(210, 218, 126, 0.16), transparent 42%), var(--bg); color: var(--text); line-height: 1.65; }
+  img { max-width: 100%; display: block; }
+  .container { width: min(100% - 40px, 1140px); margin: 0 auto; }
+  .site-header { position: sticky; top: 0; z-index: 100; background: linear-gradient(180deg, rgba(255,255,255,0.94), rgba(244,247,245,0.88)); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); box-shadow: 0 6px 24px rgba(38,72,60,0.06); }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 78px; }
+  .brand { display: inline-flex; flex-direction: column; text-decoration: none; color: var(--primary); line-height: 1.15; }
+  .brand-kicker { font-size: 0.65rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+  .brand-name { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; color: var(--primary); }
+  .main-nav { display: flex; align-items: center; gap: 28px; }
+  .nav-link { text-decoration: none; color: var(--text); font-size: 0.95rem; font-weight: 600; }
+  .nav-link:hover { color: var(--accent); }
+  .btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 24px; border-radius: 999px; font-size: 0.95rem; font-weight: 700; text-decoration: none; border: 2px solid transparent; cursor: pointer; }
+  .btn-primary { background: linear-gradient(135deg, var(--primary) 0%, var(--sage) 68%, var(--accent) 100%); color: #fff; box-shadow: 0 10px 24px rgba(38,72,60,0.24), inset 0 1px 0 rgba(255,255,255,0.35); }
+  .btn-outline { background: rgba(255,255,255,0.78); color: var(--primary); border-color: rgba(38,72,60,0.35); }
+  .btn-outline:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .menu-toggle { display: none; background: rgba(255,255,255,0.8); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; font-size: 1.2rem; color: var(--primary); cursor: pointer; }
+  .hero { padding: 82px 0 72px; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
+  .hero-kicker { display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 999px; background: linear-gradient(135deg, rgba(53,130,190,0.14), rgba(210,218,126,0.28)); border: 1px solid rgba(53,130,190,0.28); color: var(--primary); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 18px; }
+  .hero h1 { margin: 0 0 18px; font-size: clamp(2.2rem,5vw,3.6rem); line-height: 1.1; letter-spacing: -0.03em; background: linear-gradient(135deg, var(--primary) 20%, var(--accent) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { margin: 0 0 28px; font-size: 1.12rem; color: var(--muted); max-width: 560px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+  .media-frame { position: relative; width: 100%; aspect-ratio: 4/3; border-radius: var(--radius); background: linear-gradient(160deg, #ffffff 0%, #eef4f1 100%); border: 1px solid rgba(38,72,60,0.18); box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,0.9); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .media-frame img { width: 100%; height: 100%; object-fit: contain; object-position: center center; }
+  section { padding: 74px 0; }
+  .section-alt { background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(247,250,248,0.96)); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .section-head { text-align: center; max-width: 660px; margin: 0 auto 48px; }
+  .section-head h2 { margin: 0 0 12px; font-size: clamp(1.75rem,3.4vw,2.5rem); letter-spacing: -0.025em; color: var(--primary); }
+  .section-head p { margin: 0; color: var(--muted); font-size: 1.05rem; }
+  .cards-3, .gallery-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+  .card { background: linear-gradient(180deg, #ffffff 0%, #f8fbf9 100%); border: 1px solid var(--border); border-top: 3px solid var(--sage); border-radius: var(--radius); padding: 30px 26px; box-shadow: 0 10px 28px rgba(38,72,60,0.07); }
+  .card:nth-child(2) { border-top-color: var(--accent); }
+  .card:nth-child(3) { border-top-color: var(--magenta); }
+  .card h3 { margin: 0 0 10px; font-size: 1.25rem; color: var(--primary); }
+  .card p { margin: 0; color: var(--muted); font-size: 0.98rem; }
+  .about-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 48px; align-items: center; }
+  .about-copy h2 { margin: 0 0 16px; font-size: clamp(1.75rem,3.2vw,2.35rem); color: var(--primary); }
+  .about-copy p { margin: 0 0 16px; color: var(--muted); font-size: 1.02rem; }
+  .gallery-item { background: linear-gradient(180deg, #ffffff 0%, #f7faf8 100%); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: 0 10px 26px rgba(38,72,60,0.08); }
+  .gallery-item .media-frame { border: none; border-radius: 0; box-shadow: none; }
+  .gallery-caption { padding: 18px 20px; border-top: 1px solid var(--border); }
+  .gallery-caption h3 { margin: 0 0 6px; font-size: 1.08rem; color: var(--primary); }
+  .gallery-caption p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+  .contact-box { position: relative; max-width: 720px; margin: 0 auto; background: linear-gradient(145deg, #ffffff 0%, #eef4f1 100%); border: 1px solid rgba(38,72,60,0.2); border-radius: 24px; padding: 46px 36px; text-align: center; box-shadow: var(--shadow); overflow: hidden; }
+  .contact-box::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--primary), var(--sage), var(--accent), var(--chartreuse), var(--magenta)); }
+  .contact-box h2 { margin: 0 0 12px; font-size: clamp(1.75rem,3vw,2.25rem); color: var(--primary); }
+  .contact-box p { margin: 0 0 24px; color: var(--muted); }
+  .contact-email-display { display: inline-block; padding: 10px 20px; border-radius: 12px; background: rgba(255,255,255,0.85); border: 1px dashed rgba(38,72,60,0.35); color: var(--primary); font-weight: 700; margin-bottom: 22px; word-break: break-all; }
+  .contact-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .copy-feedback { margin-top: 14px; min-height: 22px; font-size: 0.92rem; font-weight: 700; color: var(--primary); }
+  .site-footer { background: linear-gradient(135deg, #172d25 0%, var(--primary) 55%, #1e4666 100%); color: #e2ebe7; padding: 40px 0; text-align: center; border-top: 3px solid var(--chartreuse); }
+  .site-footer .brand-name { color: #fff; font-size: 1.15rem; }
+  .site-footer p { margin: 8px 0 0; font-size: 0.9rem; color: rgba(210,218,126,0.92); letter-spacing: 0.06em; }
+  @media (max-width: 900px) { .hero-grid, .about-grid, .cards-3, .gallery-grid { grid-template-columns: 1fr; } .hero { padding: 54px 0; } }
+  @media (max-width: 720px) { .menu-toggle { display: inline-flex; } .main-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--border); flex-direction: column; align-items: stretch; padding: 16px 20px 22px; gap: 14px; box-shadow: var(--shadow); } .main-nav.open { display: flex; } .contact-box { padding: 32px 20px; } }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#top" class="brand">
+      <span class="brand-kicker">${esc(t.brandKicker)}</span>
+      <span class="brand-name">${brand}</span>
+    </a>
+    <button class="menu-toggle" type="button" id="menuToggle" aria-label="Toggle menu">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      ${navHtml}
+      <a href="#contact" class="btn btn-primary">${esc(t.headerCta)}</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <section class="hero"><div class="container hero-grid">
+    <div>
+      <span class="hero-kicker">${esc(t.heroKicker)}</span>
+      <h1>${esc(t.heroTitle)}</h1>
+      <p>${esc(t.heroSubtitle)}</p>
+      <div class="hero-actions">
+        <a href="#showcase" class="btn btn-primary">${esc(t.heroBtn1)}</a>
+        <a href="#contact" class="btn btn-outline">${esc(t.heroBtn2)}</a>
+      </div>
+    </div>
+    <div class="media-frame">${getMediaHtml("heroMedia")}</div>
+  </div></section>
+  <section id="services" class="section-alt"><div class="container">
+    <div class="section-head"><h2>${esc(t.servicesTitle)}</h2><p>${esc(t.servicesSubtitle)}</p></div>
+    <div class="cards-3">
+      <article class="card"><h3>${esc(t.srv1Title)}</h3><p>${esc(t.srv1Desc)}</p></article>
+      <article class="card"><h3>${esc(t.srv2Title)}</h3><p>${esc(t.srv2Desc)}</p></article>
+      <article class="card"><h3>${esc(t.srv3Title)}</h3><p>${esc(t.srv3Desc)}</p></article>
+    </div>
+  </div></section>
+  <section id="about"><div class="container about-grid">
+    <div class="media-frame">${getMediaHtml("aboutMedia")}</div>
+    <div class="about-copy"><h2>${esc(t.aboutTitle)}</h2><p>${esc(t.aboutP1)}</p><p>${esc(t.aboutP2)}</p></div>
+  </div></section>
+  <section id="showcase" class="section-alt"><div class="container">
+    <div class="section-head"><h2>${esc(t.showcaseTitle)}</h2><p>${esc(t.showcaseSubtitle)}</p></div>
+    <div class="gallery-grid">
+      <article class="gallery-item"><div class="media-frame">${getMediaHtml("gal1Media")}</div><div class="gallery-caption"><h3>${esc(t.gal1Title)}</h3><p>${esc(t.gal1Desc)}</p></div></article>
+      <article class="gallery-item"><div class="media-frame">${getMediaHtml("gal2Media")}</div><div class="gallery-caption"><h3>${esc(t.gal2Title)}</h3><p>${esc(t.gal2Desc)}</p></div></article>
+      <article class="gallery-item"><div class="media-frame">${getMediaHtml("gal3Media")}</div><div class="gallery-caption"><h3>${esc(t.gal3Title)}</h3><p>${esc(t.gal3Desc)}</p></div></article>
+    </div>
+  </div></section>
+  <section id="contact"><div class="container"><div class="contact-box">
+    <h2>${esc(t.contactTitle)}</h2>
+    <p>${esc(t.contactSubtitle)}</p>
+    <div class="contact-email-display">${validEmail ? esc(validEmail) : "Contact email coming soon"}</div>
+    <div class="contact-actions">
+      <button type="button" class="btn btn-primary" id="copyEmailBtn">📋 COPY EMAIL ADDRESS</button>
+      ${validEmail ? `<a href="mailto:${esc(validEmail)}" class="btn btn-outline">✉️ OPEN EMAIL APP</a>` : ""}
+    </div>
+    <div class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></div>
+  </div></div></section>
+</main>
+<footer class="site-footer"><div class="container"><div class="brand-name">${brand}</div><p>${esc(t.footerNote)}</p></div></footer>
+<script>
+  const mt = document.getElementById("menuToggle"), mn = document.getElementById("mainNav");
+  if (mt && mn) { mt.addEventListener("click", () => mn.classList.toggle("open")); mn.querySelectorAll("a").forEach(a => a.addEventListener("click", () => mn.classList.remove("open"))); }
+  const cb = document.getElementById("copyEmailBtn"), fb = document.getElementById("copyFeedback"), email = ${JSON.stringify(validEmail)};
+  if (cb && fb) {
+    cb.addEventListener("click", async () => {
+      if (!email) { fb.style.color = "#b45309"; fb.textContent = "Contact email is not configured yet."; return; }
+      try {
+        if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(email);
+        else { const ta = document.createElement("textarea"); ta.value = email; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+        fb.style.color = "#26483c"; fb.textContent = "✓ Email copied! Paste it into your email app.";
+      } catch (e) { fb.style.color = "#b45309"; fb.textContent = "Copy blocked. Please copy manually: " + email; }
+    });
+  }
+<\/script>
+</body>
+</html>`;
+
+      const blob = new Blob([liveHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      exportStatus.textContent = "✓ Live index.html downloaded!";
+    } catch (err) {
+      exportStatus.textContent = "Export failed: " + err.message;
+    }
+  });
+
+  // Init
+  loadState();
+  applyState();
+})();
+</script>
+</body>
+</html>
