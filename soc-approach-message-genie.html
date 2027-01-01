@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>SOC-Approach Message Genie</title>
+<link rel="icon" href="spm.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080d19;--text:#f4f7fc;--muted:#9ba9bd;--subtle:#8290a5;--gold:#d9bd83;--gold-light:#f0d9a8;--border:rgba(191,208,233,.14);--success:#4bd2a0;--shadow:0 24px 70px rgba(0,0,0,.32)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:56px 22px 28px;color:var(--text);background:radial-gradient(ellipse at 50% -12%,rgba(217,189,131,.14),transparent 42%),radial-gradient(ellipse at 100% 35%,rgba(68,99,145,.10),transparent 35%),var(--bg);font-family:"DM Sans","Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+.shell{width:min(100%,960px);margin:0 auto}
+.topline{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:26px;color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.topline:before,.topline:after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));opacity:.7}
+.topline:after{transform:scaleX(-1)}
+header{text-align:center;margin:0 auto 34px}
+h1{margin:0;font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(2.15rem,6vw,3.65rem);line-height:1.15;letter-spacing:-.04em;font-weight:800;color:#fff}
+.subtitle{margin:14px 0 0;color:var(--gold-light);font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(.98rem,2.4vw,1.15rem);font-weight:600}
+.intro-rule{width:58px;height:2px;margin:25px auto 0;border-radius:2px;background:var(--gold)}
+.inputs-panel{display:grid;grid-template-columns:1fr;gap:18px;margin-bottom:24px;padding:24px 26px;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow)}
+.input-group{display:flex;flex-direction:column;gap:8px}
+.input-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.input-label{color:var(--gold-light);font-family:Manrope,sans-serif;font-size:.88rem;font-weight:700;letter-spacing:.02em}
+.field-input{width:100%;min-height:84px;padding:12px 14px;border:1px solid var(--border);border-radius:11px;color:var(--text);background:#0b1220;font-family:"Source Code Pro","Noto Sans Bengali","Hind Siliguri",monospace;font-size:.88rem;line-height:1.6;resize:vertical;transition:border-color .18s,box-shadow .18s}
+.field-input:focus{outline:none;border-color:rgba(217,189,131,.7);box-shadow:0 0 0 3px rgba(217,189,131,.18)}
+.reset-btn{flex:0 0 auto;min-height:34px;padding:0 14px;border:1px solid rgba(191,208,233,.28);border-radius:9px;color:var(--gold-light);background:rgba(255,255,255,.04);font:700 .78rem "DM Sans",sans-serif;cursor:pointer;transition:background .18s,border-color .18s,transform .18s;white-space:nowrap}
+.reset-btn:hover{background:rgba(217,189,131,.14);border-color:rgba(217,189,131,.55);transform:translateY(-1px)}
+.reset-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:2px}
+.prompt-stack{display:grid;gap:24px}
+.prompt-card{overflow:hidden;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;gap:14px;padding:22px 26px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.018)}
+.number{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid rgba(217,189,131,.42);border-radius:12px;color:var(--gold-light);background:rgba(217,189,131,.09);font-family:Manrope,sans-serif;font-size:.88rem;font-weight:800}
+.card-title{margin:0;color:var(--text);font-family:Manrope,sans-serif;font-size:1.02rem;font-weight:700}
+.card-kicker{display:block;margin-top:2px;color:var(--subtle);font-size:.78rem}
+.prompt-content{margin:0;padding:27px 29px;max-height:560px;overflow:auto;color:#d5deeb;background:#0b1220;font-family:"Source Code Pro","Noto Sans Bengali","Hind Siliguri",monospace;font-size:.9rem;line-height:1.82;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#46536a #101827;scrollbar-width:thin}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 26px 21px;border-top:1px solid var(--border);background:rgba(255,255,255,.012)}
+.foot-note{color:var(--subtle);font-size:.78rem}
+.copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid rgba(217,189,131,.55);border-radius:11px;color:#1b1a17;background:linear-gradient(135deg,#f0d9a8,#c9a96b);box-shadow:0 5px 18px rgba(201,169,107,.13);font:700 .88rem "DM Sans",sans-serif;cursor:pointer;transition:transform .18s,box-shadow .18s,filter .18s;white-space:nowrap}
+.copy-btn:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 9px 24px rgba(201,169,107,.2)}
+.copy-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:3px}
+.copy-btn.copied{color:#06251a;border-color:var(--success);background:var(--success)}
+.copy-icon{width:16px;height:16px;flex:0 0 auto}
+footer{margin:48px auto 0;padding:23px 12px 4px;border-top:1px solid var(--border);color:var(--subtle);text-align:center;font-size:.78rem;font-family:"DM Sans",sans-serif}
+@media(max-width:640px){body{padding:35px 13px 20px}header{margin-bottom:26px}.topline{margin-bottom:20px;font-size:.65rem}.inputs-panel{padding:17px;border-radius:16px;gap:14px}.prompt-stack{gap:17px}.prompt-card{border-radius:16px}.card-head{padding:17px}.number{width:35px;height:35px;flex-basis:35px;border-radius:10px}.card-title{font-size:.95rem}.prompt-content{padding:20px 17px;font-size:.84rem;line-height:1.78;max-height:500px}.card-foot{align-items:stretch;flex-direction:column;padding:15px 17px 17px;gap:12px}.foot-note{text-align:center}.copy-btn{width:100%;min-height:48px}footer{margin-top:35px;font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="topline">A Practical Creation Workspace</div>
+<header>
+<h1>SOC-Approach Message Genie</h1>
+<p class="subtitle">(to share the demo catalog )</p>
+<div class="intro-rule" aria-hidden="true"></div>
+</header>
+<section class="inputs-panel" aria-label="Dynamic inputs">
+<div class="input-group">
+<div class="input-head">
+<label class="input-label" for="promptNameInput">[Prompt Name]</label>
+<button class="reset-btn" type="button" data-reset="promptNameInput">Reset</button>
+</div>
+<textarea class="field-input" id="promptNameInput" rows="2" placeholder="Enter Prompt Name"></textarea>
+</div>
+<div class="input-group">
+<div class="input-head">
+<label class="input-label" for="clientDetailsInput">[Client’s Business Name and Address]</label>
+<button class="reset-btn" type="button" data-reset="clientDetailsInput">Reset</button>
+</div>
+<textarea class="field-input" id="clientDetailsInput" rows="3" placeholder="Enter Client’s Business Name and Address"></textarea>
+</div>
+<div class="input-group">
+<div class="input-head">
+<label class="input-label" for="demoUrlInput">[URL of the Demo Page]</label>
+<button class="reset-btn" type="button" data-reset="demoUrlInput">Reset</button>
+</div>
+<textarea class="field-input" id="demoUrlInput" rows="2" placeholder="Enter URL of the Demo Page"></textarea>
+</div>
+</section>
+<section class="prompt-stack" aria-label="Prompt library">
+<article class="prompt-card">
+<div class="card-head"><span class="number">01</span><div><h2 class="card-title">Prompt #1</h2><span class="card-kicker">SOC-Approach Message Genie</span></div></div>
+<pre class="prompt-content" id="prompt1"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt1"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #1</span></button></div>
+</article>
+</section>
+<footer>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</footer>
+</main>
+<script>
+const promptText={
+prompt1:`Please review the uploaded HTML file carefully.
+
+CONTEXT
+
+I have created this HTML page to demonstrate the output of my prompt, [Prompt Name], for [Client’s Business Name and Address].
+
+The demonstration page is now live at:
+
+[URL of the Demo Page]
+
+It features six advertising images that I created using [Prompt Name], starting with a single, publicly available product image collected from the client's website or social media page.
+
+TASK
+
+Write a short, sweet, friendly and engaging email to the client, encouraging them to visit the demonstration page.
+
+COMMUNICATION OBJECTIVE
+
+Make the client curious and excited to see what has been created for their business.
+
+Help them understand that the page contains six different advertising image concepts developed from a single product image, giving them an opportunity to see the creative possibilities demonstrated through this exercise.
+
+TONE AND STYLE
+
+- Warm, friendly, joyful and genuinely enthusiastic.
+- Persuasive without sounding commercial or promotional.
+- Natural and conversational, not like a conventional sales email.
+- Short and easy to read.
+- Create curiosity without unnecessarily explaining everything in the email.
+- Make the recipient feel pleasantly surprised and interested in visiting the page.
+
+IMPORTANT INSTRUCTIONS
+
+1. Examine the actual HTML page and its six advertising images before writing the email.
+2. Use the actual content and visual presentation of the demonstration to identify what would be most interesting to the client.
+3. Do not make unsupported claims about the quality, effectiveness or potential business results of the advertisements.
+4. Do not introduce pricing, sales offers or purchasing pressure.
+5. Make the demonstration page URL clearly visible and easy to click.
+6. Include a suitable, interesting email subject line.
+
+OUTPUT
+
+Provide one polished, ready-to-send email with a suitable subject line.`
+};
+const promptNameInput=document.getElementById("promptNameInput");
+const clientDetailsInput=document.getElementById("clientDetailsInput");
+const demoUrlInput=document.getElementById("demoUrlInput");
+const prompt1El=document.getElementById("prompt1");
+function refreshPrompts(){
+const promptName=promptNameInput.value;
+const clientDetails=clientDetailsInput.value;
+const demoUrl=demoUrlInput.value;
+let rendered=promptText.prompt1;
+if(promptName!=="")rendered=rendered.split("[Prompt Name]").join(promptName);
+if(clientDetails!=="")rendered=rendered.split("[Client’s Business Name and Address]").join(clientDetails);
+if(demoUrl!=="")rendered=rendered.split("[URL of the Demo Page]").join(demoUrl);
+prompt1El.textContent=rendered;
+}
+promptNameInput.addEventListener("input",refreshPrompts);
+clientDetailsInput.addEventListener("input",refreshPrompts);
+demoUrlInput.addEventListener("input",refreshPrompts);
+document.querySelectorAll("[data-reset]").forEach(btn=>btn.addEventListener("click",()=>{
+const target=document.getElementById(btn.dataset.reset);
+if(target){target.value="";target.focus();refreshPrompts();}
+}));
+refreshPrompts();
+async function copyText(text){
+if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return}
+const temp=document.createElement("textarea");temp.value=text;temp.setAttribute("readonly","");temp.style.position="fixed";temp.style.opacity="0";document.body.appendChild(temp);temp.select();const ok=document.execCommand("copy");temp.remove();if(!ok)throw new Error("Copy failed")
+}
+document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener("click",async()=>{
+const original=button.innerHTML;
+try{await copyText(document.getElementById(button.dataset.copy).textContent);button.classList.add("copied");button.innerHTML="<span>✓</span><span>Copied to Clipboard!</span>";setTimeout(()=>{button.innerHTML=original;button.classList.remove("copied")},2000)}
+catch(error){button.innerHTML="<span>Copy unavailable</span>";setTimeout(()=>button.innerHTML=original,2200)}
+}));
+</script>
+</body>
+</html>
